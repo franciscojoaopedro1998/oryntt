@@ -1,6 +1,5 @@
 {
   "$schema": "https://inlang.com/schema/inlang-message-format",
-
   "nav_home": "Home",
   "nav_products": "Products",
   "nav_about": "About",
@@ -10,12 +9,10 @@
   "nav_aria_menu_close": "Close menu",
   "nav_aria_brand": "ORYNTT Technologies, home",
   "nav_aria_primary": "Main navigation",
-
   "lang_pt": "Português",
   "lang_en": "English",
   "lang_aria": "Change language",
   "theme_toggle": "Toggle theme",
-
   "hero_eyebrow": "Technology with purpose, in Angola",
   "hero_title_1": "Ideas into",
   "hero_title_2": "Impact.",
@@ -24,7 +21,6 @@
   "hero_cta_secondary": "About ORYNTT",
   "hero_note": "Built in Angola. Made for the world.",
   "hero_scroll": "Scroll to explore",
-
   "intro_eyebrow": "What we do",
   "intro_title_1": "We build",
   "intro_title_2": "digital products",
@@ -32,7 +28,6 @@
   "intro_p_1": "ORYNTT Technologies is an Angolan digital product development and exploration company. We identify needs, explore opportunities and create solutions with the potential to improve people's lives.",
   "intro_p_2": "We work product by product, with a long-term vision, solid technology and a focus on the value we deliver.",
   "intro_link": "See our vision",
-
   "products_eyebrow": "Products",
   "products_title_1": "Products with purpose.",
   "products_title_2": "Real-world impact.",
@@ -42,28 +37,23 @@
   "product_aria_visit": "Visit {name}",
   "product_cta_explore": "Visit the site",
   "product_cta_more": "Learn more",
-
   "upcoming_description": "We keep exploring challenges and opportunities where technology can make a difference.",
   "upcoming_tag": "The future is being built",
   "upcoming_cta": "Talk to us",
-
   "about_eyebrow": "About",
   "about_title_1": "A digital product company",
   "about_title_2": "born in Angola.",
   "about_lead": "We believe technology is more valuable when it's born from a real need.",
   "about_p_1": "ORYNTT exists to create, develop and manage its own digital products. We are driven by curiosity, by the will to solve problems, and by the ambition to build relevant solutions from Angola.",
   "about_p_2": "We don't follow trends just because they exist. We seek to understand people, contexts and opportunities — and then we build.",
-
   "principles_eyebrow": "Philosophy",
   "principles_title_1": "What guides",
   "principles_title_2": "every decision.",
   "principles_description": "ORYNTT is how we think, research and build. A working philosophy, not just a name.",
-
   "manifesto_eyebrow": "Our belief",
   "manifesto_p_1": "The future is not waited for.",
   "manifesto_p_2": "It is built.",
   "manifesto_bottom": "From Angola, to a world of possibilities.",
-
   "contact_eyebrow": "Contact",
   "contact_title_1": "Have an idea?",
   "contact_title_2": "Let's shape it.",
@@ -87,26 +77,29 @@
   "contact_mailto_subject": "ORYNTT contact — {subject}",
   "contact_mailto_body": "Name: {name}\nEmail: {email}\nSubject: {subject}\n\n{message}",
   "global_ambition": "Global ambition",
-
   "footer_label_explore": "Explore",
   "footer_label_products": "Products",
   "footer_label_contact": "Contact",
   "footer_rights": "All rights reserved.",
   "footer_about_link": "About ORYNTT",
   "footer_philosophy_link": "Our philosophy",
-
   "ticker_ideas": "Ideas",
   "ticker_product": "Product",
   "ticker_technology": "Technology",
   "ticker_impact": "Impact",
   "ticker_angola": "Angola",
-
   "not_found_eyebrow": "Error 404",
   "not_found_title": "This page does not exist.",
   "not_found_text": "The address may be wrong or the page has moved.",
   "not_found_cta": "Back to home",
   "footer_why_link": "Why ORYNTT",
-
   "meta_title": "ORYNTT — Ideas into Impact",
-  "meta_description": "ORYNTT Technologies is an Angolan digital product development and exploration company. We turn ideas into digital products that solve real problems."
+  "meta_description": "ORYNTT Technologies is an Angolan digital product development and exploration company. We turn ideas into digital products that solve real problems.",
+  "products_status_live": "Live",
+  "products_status_launching": "Launching",
+  "products_stat_total": "products",
+  "products_stat_live": "live",
+  "upcoming_title": "The next chapter",
+  "upcoming_badge": "In exploration",
+  "marquee_aria": "Screens from ORYNTT products"
 }

@@ -1,6 +1,14 @@
 import { Mail, MapPin, MessageCircle, Send } from "lucide-react";
 import { type FormEvent, useState } from "react";
-import { type ContactSubjectId, site, whatsappLink } from "#/data/site";
+import { GlassCard } from "#/components/liquid-glass/glass-card";
+import { SectionTitle } from "#/components/ui/Eyebrow";
+import { Reveal } from "#/components/ui/Reveal";
+import {
+	type ContactSubjectId,
+	site,
+	whatsappLink,
+	whatsappNumber,
+} from "#/data/site";
 import { m } from "#/paraglide/messages";
 
 interface ContactForm {
@@ -25,17 +33,21 @@ const subjectOptions: { id: ContactSubjectId; label: () => string }[] = [
 	{ id: "other", label: () => m.contact_subject_other() },
 ];
 
+/** +244 937 489 012 */
+const whatsappDisplay = `+${whatsappNumber.slice(0, 3)} ${whatsappNumber.slice(3, 6)} ${whatsappNumber.slice(6, 9)} ${whatsappNumber.slice(9)}`;
+
+const field =
+	"w-full rounded-2xl border border-line-strong bg-bg/70 px-4 py-3 text-base text-ink transition placeholder:text-muted/70 focus:border-transparent focus:outline-2 focus:outline-cyan";
+
 export function ContactSection() {
 	const [form, setForm] = useState<ContactForm>(initialForm);
 	const [sent, setSent] = useState(false);
 
 	const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
 		event.preventDefault();
-
 		const subjectLabel =
 			subjectOptions.find((option) => option.id === form.subject)?.label() ??
 			"";
-
 		const subject = encodeURIComponent(
 			m.contact_mailto_subject({ subject: subjectLabel }),
 		);
@@ -47,114 +59,162 @@ export function ContactSection() {
 				message: form.message,
 			}),
 		);
-
 		window.location.href = `mailto:${site.email}?subject=${subject}&body=${body}`;
 		setSent(true);
 	};
 
+	const channels = [
+		{
+			icon: Mail,
+			label: site.email,
+			href: `mailto:${site.email}`,
+			external: false,
+		},
+		{
+			icon: MessageCircle,
+			label: whatsappDisplay,
+			href: whatsappLink,
+			external: true,
+		},
+	];
+
 	return (
-		<section className="contact section-pad" id="contacto">
-			<div className="container contact-layout">
-				<div className="contact-copy">
-					<h2>
-						{m.contact_title_1()}
-						<br />
-						{m.contact_title_2()}
-					</h2>
-					<p>{m.contact_p()}</p>
+		<section
+			id="contacto"
+			aria-labelledby="contacto-title"
+			className="relative overflow-hidden border-t border-line"
+		>
+			<div
+				aria-hidden
+				className="pointer-events-none absolute -left-40 top-20 -z-10 h-[520px] w-[620px] rounded-full bg-[radial-gradient(closest-side,var(--or-glow),transparent)]"
+			/>
+			<div className="mx-auto grid max-w-6xl gap-14 px-4 py-28 md:px-8 md:py-36 lg:grid-cols-2 lg:items-start">
+				<Reveal className="space-y-10">
+					<SectionTitle
+						id="contacto-title"
+						eyebrow={m.contact_eyebrow()}
+						title={
+							<>
+								{m.contact_title_1()}{" "}
+								<span className="text-accent-gradient">
+									{m.contact_title_2()}
+								</span>
+							</>
+						}
+						text={m.contact_p()}
+					/>
 
-					<a className="contact-email" href={`mailto:${site.email}`}>
-						<Mail size={18} aria-hidden="true" />
-						{site.email}
-					</a>
+					<ul className="space-y-3">
+						{channels.map(({ icon: Icon, label, href, external }) => (
+							<li key={href}>
+								<a
+									href={href}
+									{...(external ? { target: "_blank", rel: "noreferrer" } : {})}
+									className="group flex items-center gap-4 rounded-2xl border border-line p-4 transition hover:border-line-strong hover:bg-surface"
+								>
+									<span className="grid size-11 place-items-center rounded-xl bg-surface-raised text-accent-soft transition group-hover:bg-cyan group-hover:text-on-accent">
+										<Icon size={18} aria-hidden />
+									</span>
+									<span className="text-lg font-semibold">{label}</span>
+								</a>
+							</li>
+						))}
+					</ul>
 
-					<a
-						className="contact-email"
-						href={whatsappLink}
-						target="_blank"
-						rel="noreferrer"
-					>
-						<MessageCircle size={18} aria-hidden="true" />
-						+244 937 489 012
-					</a>
-
-					<div className="contact-location">
-						<MapPin size={17} aria-hidden="true" />
+					<p className="flex items-center gap-3 text-muted">
+						<MapPin size={17} aria-hidden className="text-accent-soft" />
 						<span>
-							{site.location} <small>{m.global_ambition()}</small>
+							<span className="text-ink">{site.location}</span> ·{" "}
+							{m.global_ambition()}
 						</span>
-					</div>
-				</div>
+					</p>
+				</Reveal>
 
-				<form className="contact-form" onSubmit={handleSubmit}>
-					<div className="form-heading">
-						<span>{m.contact_form_title()}</span>
-						<Send size={18} aria-hidden="true" />
-					</div>
+				<Reveal delay={120}>
+					<GlassCard tint={0.55} className="rounded-[32px] p-6 md:p-9">
+						<form className="grid gap-5" onSubmit={handleSubmit}>
+							<div className="flex items-center justify-between text-xl font-semibold">
+								<span>{m.contact_form_title()}</span>
+								<Send size={18} aria-hidden className="text-accent-soft" />
+							</div>
 
-					<label>
-						{m.contact_label_name()}
-						<input
-							required
-							value={form.name}
-							onChange={(event) =>
-								setForm({ ...form, name: event.target.value })
-							}
-							placeholder={m.contact_placeholder_name()}
-						/>
-					</label>
+							<label className="grid gap-2 text-sm font-semibold">
+								{m.contact_label_name()}
+								<input
+									required
+									autoComplete="name"
+									value={form.name}
+									onChange={(e) => setForm({ ...form, name: e.target.value })}
+									placeholder={m.contact_placeholder_name()}
+									className={field}
+								/>
+							</label>
 
-					<label>
-						{m.contact_label_email()}
-						<input
-							required
-							type="email"
-							value={form.email}
-							onChange={(event) =>
-								setForm({ ...form, email: event.target.value })
-							}
-							placeholder={m.contact_placeholder_email()}
-						/>
-					</label>
+							<label className="grid gap-2 text-sm font-semibold">
+								{m.contact_label_email()}
+								<input
+									required
+									type="email"
+									autoComplete="email"
+									value={form.email}
+									onChange={(e) => setForm({ ...form, email: e.target.value })}
+									placeholder={m.contact_placeholder_email()}
+									className={field}
+								/>
+							</label>
 
-					<label>
-						{m.contact_label_subject()}
-						<select
-							value={form.subject}
-							onChange={(event) =>
-								setForm({
-									...form,
-									subject: event.target.value as ContactSubjectId,
-								})
-							}
-						>
-							{subjectOptions.map((option) => (
-								<option key={option.id} value={option.id}>
-									{option.label()}
-								</option>
-							))}
-						</select>
-					</label>
+							<fieldset className="grid gap-2">
+								<legend className="mb-2 text-sm font-semibold">
+									{m.contact_label_subject()}
+								</legend>
+								<div className="flex flex-wrap gap-2">
+									{subjectOptions.map((option) => (
+										<label
+											key={option.id}
+											className="cursor-pointer rounded-full border border-line-strong px-3.5 py-1.5 text-sm font-medium text-muted transition hover:text-ink has-checked:border-transparent has-checked:bg-cyan has-checked:text-on-accent has-focus-visible:outline-2 has-focus-visible:outline-cyan"
+										>
+											<input
+												type="radio"
+												name="subject"
+												value={option.id}
+												checked={form.subject === option.id}
+												onChange={() =>
+													setForm({ ...form, subject: option.id })
+												}
+												className="sr-only"
+											/>
+											{option.label()}
+										</label>
+									))}
+								</div>
+							</fieldset>
 
-					<label>
-						{m.contact_label_message()}
-						<textarea
-							required
-							rows={4}
-							value={form.message}
-							onChange={(event) =>
-								setForm({ ...form, message: event.target.value })
-							}
-							placeholder={m.contact_placeholder_message()}
-						/>
-					</label>
+							<label className="grid gap-2 text-sm font-semibold">
+								{m.contact_label_message()}
+								<textarea
+									required
+									rows={4}
+									value={form.message}
+									onChange={(e) =>
+										setForm({ ...form, message: e.target.value })
+									}
+									placeholder={m.contact_placeholder_message()}
+									className={`${field} min-h-32 resize-y`}
+								/>
+							</label>
 
-					<button className="button button-primary submit-button" type="submit">
-						{sent ? m.contact_submit_again() : m.contact_submit()}
-					</button>
+							<button
+								type="submit"
+								className="mt-1 inline-flex h-12 cursor-pointer items-center justify-center gap-2 rounded-full bg-cyan px-6 font-semibold text-on-accent transition hover:bg-green"
+							>
+								{sent ? m.contact_submit_again() : m.contact_submit()}
+								<Send size={16} aria-hidden />
+							</button>
 
-					<p className="form-note">{m.contact_note()}</p>
-				</form>
+							<p className="text-sm text-muted">{m.contact_note()}</p>
+						</form>
+					</GlassCard>
+				</Reveal>
 			</div>
 		</section>
 	);

@@ -3,21 +3,17 @@ import { useHomeHref } from "#/lib/home-href";
 import { cn } from "#/lib/utils";
 import { m } from "#/paraglide/messages";
 
-interface BrandProps {
-	footer?: boolean;
-	className?: string;
-}
-
-export function Brand({ footer = false, className }: BrandProps) {
+/** The cut O followed by the wordmark, as in the logo. */
+export function Brand({ className }: { className?: string }) {
 	const homeHref = useHomeHref();
 	return (
 		<a
-			className={cn("brand", footer && "brand-footer", className)}
+			className={cn("inline-flex items-center gap-px text-ink", className)}
 			href={homeHref("inicio")}
 			aria-label={m.nav_aria_brand()}
 		>
-			<BrandMark />
-			<span className="brand-word">RYNTT</span>
+			<BrandMark className="size-[19px]" />
+			<span className="font-wordmark text-[19px] leading-none">RYNTT</span>
 		</a>
 	);
 }

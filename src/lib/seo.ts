@@ -1,4 +1,4 @@
-import { productContent } from "#/data/products";
+import { getProducts } from "#/data/products";
 import { site } from "#/data/site";
 import { m } from "#/paraglide/messages";
 import {
@@ -102,7 +102,7 @@ export function homeJsonLd() {
 			{
 				"@type": "ItemList",
 				name: m.nav_products(),
-				itemListElement: productContent[locale].map((product, index) => ({
+				itemListElement: getProducts(locale).map((product, index) => ({
 					"@type": "ListItem",
 					position: index + 1,
 					item: {

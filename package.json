@@ -16,6 +16,7 @@
   },
   "dependencies": {
     "@faker-js/faker": "^10.3.0",
+    "@fontsource-variable/manrope": "5.2.8",
     "@gsap/react": "^2.1.2",
     "@t3-oss/env-core": "^0.13.10",
     "@tailwindcss/vite": "^4.1.18",
@@ -31,6 +32,8 @@
     "@tanstack/react-store": "0.11.2",
     "@tanstack/react-table": "9.2.8",
     "@tanstack/store": "0.11.2",
+    "@ui-sdk/core": "0.1.0-beta.13",
+    "@ui-sdk/react": "0.1.0-beta.13",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "cn": "^0.4.0",

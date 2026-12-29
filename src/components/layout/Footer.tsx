@@ -1,14 +1,32 @@
 import { BrandMark } from "#/components/brand/BrandMark";
-import { footerProductLinks, site, socials } from "#/data/site";
+import { productNames } from "#/data/products";
+import { site, socials } from "#/data/site";
 import { useHomeHref } from "#/lib/home-href";
 import { m } from "#/paraglide/messages";
 import { localizeHref } from "#/paraglide/runtime";
+
+function FooterCol({
+	title,
+	children,
+}: {
+	title: string;
+	children: React.ReactNode;
+}) {
+	return (
+		<nav aria-label={title} className="space-y-4">
+			<p className="text-sm font-semibold">{title}</p>
+			<ul className="space-y-2.5 text-sm text-muted">{children}</ul>
+		</nav>
+	);
+}
+
+const linkCls = "transition hover:text-ink";
 
 export function Footer() {
 	const year = new Date().getFullYear();
 	const homeHref = useHomeHref();
 
-	const exploreLinks = [
+	const explore = [
 		{ href: homeHref("inicio"), label: m.nav_home() },
 		{ href: homeHref("produtos"), label: m.nav_products() },
 		{ href: homeHref("sobre"), label: m.footer_about_link() },
@@ -17,74 +35,108 @@ export function Footer() {
 	];
 
 	return (
-		<footer className="footer">
-			{/* The logo, set at full width: the page closes on the brand. */}
-			<div
-				className="container footer-lockup"
-				role="img"
-				aria-label={`${site.fullName}. ${site.tagline}`}
-			>
-				<p className="footer-wordmark" aria-hidden="true">
-					<BrandMark />
-					<span>RYNTT</span>
-				</p>
-				<p className="footer-tech" aria-hidden="true">
-					Technologies
-				</p>
-				<span className="brand-bar" aria-hidden="true" />
-				<p className="footer-tagline" aria-hidden="true">
-					{site.tagline}
-				</p>
-			</div>
+		<footer className="relative overflow-hidden border-t border-line bg-surface/40">
+			<div className="mx-auto max-w-6xl space-y-16 px-4 pb-10 pt-20 md:px-8">
+				<div className="grid grid-cols-2 gap-x-6 gap-y-12 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
+					<div className="col-span-2 space-y-5 lg:col-span-1">
+						<p className="inline-flex items-center gap-px">
+							<BrandMark className="size-6" />
+							<span className="font-wordmark text-2xl leading-none">RYNTT</span>
+						</p>
+						<p className="max-w-xs text-sm leading-relaxed text-muted">
+							{m.hero_lead()}
+						</p>
+						<div className="flex gap-2">
+							{socials.map(({ label, href, icon: Icon }) => (
+								<a
+									key={label}
+									href={href}
+									aria-label={label}
+									target="_blank"
+									rel="noreferrer"
+									className="grid size-9 place-items-center rounded-full border border-line text-muted transition hover:border-line-strong hover:text-ink"
+								>
+									<Icon size={16} />
+								</a>
+							))}
+						</div>
+					</div>
 
-			<div className="container footer-main">
-				<div className="footer-links">
-					<span className="footer-label">{m.footer_label_explore()}</span>
-					{exploreLinks.map((link) => (
-						<a key={link.href} href={link.href}>
-							{link.label}
-						</a>
-					))}
-				</div>
-
-				<div className="footer-links">
-					<span className="footer-label">{m.footer_label_products()}</span>
-					{footerProductLinks.map((link) => (
-						<a
-							key={link.href}
-							href={link.href}
-							target="_blank"
-							rel="noreferrer"
-						>
-							{link.label}
-						</a>
-					))}
-				</div>
-
-				<div className="footer-social">
-					<span className="footer-label">{m.footer_label_contact()}</span>
-					<a href={`mailto:${site.email}`}>{site.email}</a>
-					<div className="social-icons">
-						{socials.map(({ label, href, icon: Icon }) => (
-							<a
-								key={label}
-								href={href}
-								aria-label={label}
-								target="_blank"
-								rel="noreferrer"
-							>
-								<Icon size={17} />
-							</a>
+					<FooterCol title={m.footer_label_explore()}>
+						{explore.map((link) => (
+							<li key={link.href}>
+								<a href={link.href} className={linkCls}>
+									{link.label}
+								</a>
+							</li>
 						))}
+					</FooterCol>
+
+					<FooterCol title={m.footer_label_products()}>
+						{productNames.map((p) => (
+							<li key={p.name}>
+								{p.href ? (
+									<a
+										href={p.href}
+										target="_blank"
+										rel="noreferrer"
+										className={linkCls}
+									>
+										{p.name}
+									</a>
+								) : (
+									<span>
+										{p.name}{" "}
+										<span className="text-xs">· {m.product_status_soon()}</span>
+									</span>
+								)}
+							</li>
+						))}
+					</FooterCol>
+
+					<FooterCol title={m.footer_label_contact()}>
+						<li>
+							<a href={`mailto:${site.email}`} className={linkCls}>
+								{site.email}
+							</a>
+						</li>
+						<li>{site.location}</li>
+					</FooterCol>
+				</div>
+
+				{/* The page closes on the brand, set across the full width. */}
+				<div
+					role="img"
+					aria-label={`${site.fullName}. ${site.tagline}`}
+					className="select-none border-t border-line pt-12"
+				>
+					<p
+						aria-hidden
+						className="font-wordmark flex items-center text-[clamp(3rem,13.5vw,11.5rem)] leading-[0.8] text-ink/90"
+					>
+						<BrandMark className="size-[0.78em]" />
+						<span>RYNTT</span>
+					</p>
+					<div
+						aria-hidden
+						className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3"
+					>
+						<span className="text-sm font-medium uppercase tracking-[0.6em] text-accent-soft">
+							Technologies
+						</span>
+						<span className="bg-blade h-[3px] w-14 rounded-full" />
+						<span className="text-sm tracking-wide text-muted">
+							{site.tagline}
+						</span>
 					</div>
 				</div>
-			</div>
 
-			<div className="container footer-bottom">
-				<span>
-					© {year} {site.fullName}. {m.footer_rights()}
-				</span>
-				<span>{m.hero_note()}</span>
+				<div className="flex flex-wrap justify-between gap-3 border-t border-line pt-6 text-sm text-muted">
+					<span>
+						© {year} {site.fullName}. {m.footer_rights()}
+					</span>
+					<span>{m.hero_note()}</span>
+				</div>
 			</div>
 		</footer>
 	);

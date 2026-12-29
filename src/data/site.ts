@@ -24,7 +24,7 @@ export const site = {
 	url: "https://oryntt.ao",
 	fullName: "ORYNTT Technologies",
 	tagline: "Ideas into Impact.",
-	email: "hello@orynt.ao",
+	email: "oryntt@yennda.ao",
 	location: "Angola",
 } as const;
 
@@ -50,11 +50,3 @@ export interface ContactSubjectOption {
 	id: ContactSubjectId;
 	label: () => string;
 }
-
-/** Footer "Products" links — product-brand anchors (not translated). */
-export const footerProductLinks = [
-	{ label: "Yennda", href: "https://yennda.ao" },
-	{ label: "Mona", href: "https://www.mona.ao" },
-	{ label: "Tuntuka", href: "https://tuntuka.vercel.app/sobre" },
-	{ label: "Ondjango Pay", href: "https://ondjango-pay.vercel.app/" },
-] as const;

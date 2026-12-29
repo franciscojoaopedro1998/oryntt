@@ -35,7 +35,7 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
 			{ title: m.meta_title() },
 			{ name: "description", content: m.meta_description() },
 			{ name: "robots", content: "index, follow, max-image-preview:large" },
-			{ name: "theme-color", content: "#07121c" },
+			{ name: "theme-color", content: "#050d15" },
 			{ property: "og:type", content: "website" },
 			{ property: "og:site_name", content: site.fullName },
 			{ property: "og:title", content: m.meta_title() },

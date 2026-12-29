@@ -25,8 +25,8 @@ export function BrandMark({ className }: BrandMarkProps) {
 		>
 			<defs>
 				<linearGradient id={gradient} x1="0" y1="1" x2="1" y2="0">
-					<stop offset="0" stopColor="var(--cyan)" />
-					<stop offset="1" stopColor="var(--green)" />
+					<stop offset="0" stopColor="var(--or-cyan)" />
+					<stop offset="1" stopColor="var(--or-green)" />
 				</linearGradient>
 				<mask
 					id={mask}

@@ -1,135 +1,245 @@
 import type { Locale } from "#/paraglide/runtime";
 
-export interface Product {
+/** live: in use · launching: waitlist / first release · soon: in development */
+export type ProductStatus = "live" | "launching" | "soon";
+
+interface ProductBase {
+	slug: string;
 	name: string;
+	href: string | null;
+	/** Domain shown in the mock browser bar. */
+	domain: string | null;
+	status: ProductStatus;
+	/** Desktop screenshot (1280×800), served from /public. */
+	web: string | null;
+	/** Mobile screenshot (portrait), served from /public. */
+	mobile: string | null;
+	/** The product's own brand colour, used for the card's light. */
+	accent: string;
+}
+
+interface ProductCopy {
 	category: string;
 	description: string;
-	href: string | null;
-	/** Mobile screenshot of the product, served from /public. */
-	screen: string | null;
 	tag: string;
 }
 
-export interface UpcomingProduct {
-	badge: string;
-	title: string;
-	description: string;
-	tag: string;
-	cta: string;
-}
+export type Product = ProductBase & ProductCopy;
 
-export const productContent: Record<Locale, Product[]> = {
-	pt: [
-		{
-			name: "Yennda",
+/** Locale-independent facts. The order here is the order on the page. */
+const base: ProductBase[] = [
+	{
+		slug: "mona",
+		name: "Mona",
+		href: "https://www.mona.ao",
+		domain: "mona.ao",
+		status: "live",
+		web: "/projects/mona-web.jpg",
+		mobile: "/projects/mona-mobile.jpg",
+		accent: "#5fb89a",
+	},
+	{
+		slug: "ondjango",
+		name: "Ondjango Pay",
+		href: "https://ondjango-pay.vercel.app/",
+		domain: "ondjango-pay.vercel.app",
+		status: "live",
+		web: "/projects/ondjango-web.jpg",
+		mobile: "/projects/ondjango-mobile.jpg",
+		accent: "#0ea5d0",
+	},
+	{
+		slug: "yennda",
+		name: "Yennda",
+		href: "https://yennda.ao",
+		domain: "yennda.ao",
+		status: "live",
+		web: null,
+		mobile: "/projects/yennda-mobile.jpg",
+		accent: "#ea5a1f",
+	},
+	{
+		slug: "tuntuka",
+		name: "Tuntuka",
+		href: "https://tuntuka.vercel.app/sobre",
+		domain: "tuntuka.vercel.app",
+		status: "live",
+		web: "/projects/tuntuka-web.jpg",
+		mobile: "/projects/tuntuka-mobile.jpg",
+		accent: "#10b981",
+	},
+	{
+		slug: "buques",
+		name: "buquês.ao",
+		href: "https://buques.ao",
+		domain: "buques.ao",
+		status: "launching",
+		web: "/projects/buques-web.jpg",
+		mobile: "/projects/buques-mobile.jpg",
+		accent: "#d63384",
+	},
+	{
+		slug: "cloud",
+		name: "ORYNTH Cloud",
+		href: "https://legendary-taiyaki-ca4e5f.netlify.app/",
+		domain: "orynth.ao",
+		status: "live",
+		web: "/projects/cloud-web.jpg",
+		mobile: "/projects/cloud-mobile.jpg",
+		accent: "#2dd4bf",
+	},
+	{
+		slug: "studio",
+		name: "Oryntt Studio",
+		href: "https://oryntt-studio.vercel.app/",
+		domain: "oryntt-studio.vercel.app",
+		status: "live",
+		web: "/projects/studio-web.jpg",
+		mobile: "/projects/studio-mobile.jpg",
+		accent: "#7c5cff",
+	},
+	{
+		slug: "panelaxpress",
+		name: "PanelaXpress",
+		href: "https://kudialanding.netlify.app/",
+		domain: "panelaxpress",
+		status: "launching",
+		web: "/projects/panelaxpress-web.jpg",
+		mobile: "/projects/panelaxpress-mobile.jpg",
+		accent: "#fbbf24",
+	},
+	{
+		slug: "gac",
+		name: "GAC",
+		href: null,
+		domain: null,
+		status: "soon",
+		web: null,
+		mobile: null,
+		accent: "#14c8e0",
+	},
+];
+
+const copy: Record<Locale, Record<string, ProductCopy>> = {
+	pt: {
+		mona: {
+			category: "Comércio digital",
+			description:
+				"O mercado de Angola, em vídeo. Vê o produto nas mãos de quem vende, compara preços em kwanzas e compra com confiança.",
+			tag: "Comércio com confiança",
+		},
+		ondjango: {
+			category: "Pagamentos digitais",
+			description:
+				"Um gateway de pagamentos para Angola: uma só integração para Multicaixa, referências e pagamentos móveis.",
+			tag: "Pagar sem barreiras",
+		},
+		yennda: {
 			category: "Turismo e experiências",
 			description:
 				"Ligamos pessoas a destinos, experiências e serviços turísticos em Angola.",
-			href: "https://yennda.ao",
-			screen: "/projects/yennda-mobile.jpg",
-			tag: "Explore Angola",
+			tag: "Descubra Angola",
 		},
-		{
-			name: "Mona",
-			category: "Comércio digital",
+		tuntuka: {
+			category: "Trabalho por hora",
 			description:
-				"Ajudamos negócios a vender online com mais confiança, segurança e conveniência.",
-			href: "https://www.mona.ao",
-			screen: "/projects/mona-mobile.jpg",
-			tag: "Comércio com confiança",
-		},
-		{
-			name: "Tuntuka",
-			category: "Trabalho e oportunidades",
-			description:
-				"Uma infraestrutura digital que liga tempo disponível a oportunidades de trabalho.",
-			href: "https://tuntuka.vercel.app/sobre",
-			screen: "/projects/tuntuka-mobile.jpg",
+				"Contrata-se por hora, não por mês. Vês quem está livre perto de ti e pagas só o tempo que usas.",
 			tag: "O tempo tem valor",
 		},
-		{
-			name: "Ondjango Pay",
-			category: "Pagamentos digitais",
+		buques: {
+			category: "Flores e ocasiões",
 			description:
-				"Uma plataforma de pagamentos digitais que torna as transações mais simples, rápidas e seguras.",
-			href: "https://ondjango-pay.vercel.app/",
-			screen: "/projects/ondjango-mobile.jpg",
-			tag: "Pagar sem barreiras",
+				"Buquês de floristas verificados, entregues no dia e na hora certos, em Luanda. Sem procurar no Instagram, sem negociar no WhatsApp.",
+			tag: "Pequenos gestos. Grandes emoções.",
 		},
-		{
-			name: "GAC",
-			category: "Gestão de apartamentos e condomínios",
+		cloud: {
+			category: "Infraestrutura para empresas",
+			description:
+				"Email no domínio da empresa, domínios .ao e alojamento de sites. Faturado em kwanzas, com apoio em português.",
+			tag: "Infraestrutura digital para empresas",
+		},
+		studio: {
+			category: "Design e publicação de apps",
+			description:
+				"Transforma as capturas de ecrã de uma app em artes prontas para a Play Store e redes sociais. Para Windows e Web.",
+			tag: "Das capturas às lojas",
+		},
+		panelaxpress: {
+			category: "Comida de casa",
+			description:
+				"Funge, calulu e muamba de cozinhas do teu bairro, entregues a horas por um motoboy da própria cozinha. Começa no Kilamba.",
+			tag: "Comida de casa, a horas",
+		},
+		gac: {
+			category: "Gestão de condomínios",
 			description:
 				"Gestão de apartamentos e condomínios: residentes, cobranças e manutenção num só lugar.",
-			href: "https://gac-app-inky.vercel.app/",
-			screen: null,
 			tag: "Condomínios organizados",
 		},
-	],
-	en: [
-		{
-			name: "Yennda",
+	},
+	en: {
+		mona: {
+			category: "Digital commerce",
+			description:
+				"Angola's marketplace, on video. See the product in the seller's hands, compare prices in kwanzas and buy with confidence.",
+			tag: "Commerce with confidence",
+		},
+		ondjango: {
+			category: "Digital payments",
+			description:
+				"A payment gateway for Angola: one integration for Multicaixa, references and mobile payments.",
+			tag: "Pay without barriers",
+		},
+		yennda: {
 			category: "Tourism and experiences",
 			description:
 				"We connect people with destinations, experiences and tourism services in Angola.",
-			href: "https://yennda.ao",
-			screen: "/projects/yennda-mobile.jpg",
-			tag: "Explore Angola",
+			tag: "Discover Angola",
 		},
-		{
-			name: "Mona",
-			category: "Digital commerce",
+		tuntuka: {
+			category: "Work by the hour",
 			description:
-				"We help businesses sell online with more confidence, security and convenience.",
-			href: "https://www.mona.ao",
-			screen: "/projects/mona-mobile.jpg",
-			tag: "Commerce with confidence",
-		},
-		{
-			name: "Tuntuka",
-			category: "Work and opportunities",
-			description:
-				"A digital infrastructure connecting available time to work opportunities.",
-			href: "https://tuntuka.vercel.app/sobre",
-			screen: "/projects/tuntuka-mobile.jpg",
+				"Hire by the hour, not by the month. See who is free nearby and pay only for the time you use.",
 			tag: "Time has value",
 		},
-		{
-			name: "Ondjango Pay",
-			category: "Digital payments",
+		buques: {
+			category: "Flowers and occasions",
 			description:
-				"A digital payments platform that makes transactions simpler, faster and safer.",
-			href: "https://ondjango-pay.vercel.app/",
-			screen: "/projects/ondjango-mobile.jpg",
-			tag: "Pay without barriers",
+				"Bouquets from verified florists, delivered on the right day and at the right time in Luanda.",
+			tag: "Small gestures. Big emotions.",
 		},
-		{
-			name: "GAC",
-			category: "Apartment and condominium management",
+		cloud: {
+			category: "Business infrastructure",
+			description:
+				"Email on your company's domain, .ao domains and website hosting. Billed in kwanzas, with support in Portuguese.",
+			tag: "Digital infrastructure for business",
+		},
+		studio: {
+			category: "App design and publishing",
+			description:
+				"Turns an app's screenshots into artwork ready for the Play Store and social media. For Windows and the Web.",
+			tag: "From screenshots to stores",
+		},
+		panelaxpress: {
+			category: "Home-cooked food",
+			description:
+				"Funge, calulu and muamba from kitchens in your neighbourhood, delivered on time by the kitchen's own rider. Starting in Kilamba.",
+			tag: "Home cooking, on time",
+		},
+		gac: {
+			category: "Condominium management",
 			description:
 				"Apartment and condominium management: residents, billing and maintenance in one place.",
-			href: "https://gac-app-inky.vercel.app/",
-			screen: null,
 			tag: "Organized condominiums",
 		},
-	],
+	},
 };
 
-export const upcomingContent: Record<Locale, UpcomingProduct> = {
-	pt: {
-		badge: "Em exploração",
-		title: "O próximo capítulo",
-		description:
-			"Continuamos a explorar desafios e oportunidades onde a tecnologia pode fazer a diferença.",
-		tag: "O futuro está em construção",
-		cta: "Fale connosco",
-	},
-	en: {
-		badge: "In exploration",
-		title: "The next chapter",
-		description:
-			"We keep exploring challenges and opportunities where technology can make a difference.",
-		tag: "The future is being built",
-		cta: "Talk to us",
-	},
-};
+export function getProducts(locale: Locale): Product[] {
+	return base.map((product) => ({ ...product, ...copy[locale][product.slug] }));
+}
+
+export const productNames = base.map(({ name, href }) => ({ name, href }));
+
+/** Screens for the marquee and the hero, without the copy. */
+export const productScreens = base;
