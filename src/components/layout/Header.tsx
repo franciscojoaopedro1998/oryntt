@@ -10,10 +10,10 @@ import { cn } from "#/lib/utils";
 import { m } from "#/paraglide/messages";
 
 const NAV = [
-	{ to: "/", label: () => m.nav_home(), exact: true },
 	{ to: "/produtos", label: () => m.nav_products(), exact: false },
+	{ to: "/servicos", label: () => m.nav_services(), exact: false },
+	{ to: "/tecnologias", label: () => m.nav_tech(), exact: false },
 	{ to: "/sobre", label: () => m.nav_about(), exact: false },
-	{ to: "/porque-oryntt", label: () => m.footer_why_link(), exact: false },
 	{ to: "/contacto", label: () => m.nav_contact(), exact: false },
 ] as const;
 

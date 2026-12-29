@@ -1,5 +1,6 @@
 import { getProducts, type Product, productSlugs } from "#/data/products";
-import { site } from "#/data/site";
+import { serviceSlugs } from "#/data/services";
+import { site, whatsappNumber } from "#/data/site";
 import { m } from "#/paraglide/messages";
 import {
 	getLocale,
@@ -109,6 +110,7 @@ export function organizationJsonLd() {
 			slogan: site.tagline,
 			description: m.meta_description(),
 			email: site.email,
+			telephone: `+${whatsappNumber}`,
 			foundingLocation: { "@type": "Country", name: "Angola" },
 			address: { "@type": "PostalAddress", addressCountry: "AO" },
 			areaServed: "AO",
@@ -116,6 +118,7 @@ export function organizationJsonLd() {
 				"@type": "ContactPoint",
 				contactType: "customer support",
 				email: site.email,
+				telephone: `+${whatsappNumber}`,
 				availableLanguage: ["Portuguese", "English"],
 			},
 		},
@@ -188,6 +191,9 @@ export const sitemapPaths = [
 	"/",
 	"/produtos",
 	...productSlugs.map(productPath),
+	"/servicos",
+	...serviceSlugs.map((slug) => `/servicos/${slug}`),
+	"/tecnologias",
 	"/sobre",
 	"/porque-oryntt",
 	"/contacto",

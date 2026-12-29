@@ -1,9 +1,9 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowLeft } from "lucide-react";
 import { BrandMark } from "#/components/brand/BrandMark";
-import { GlassButton } from "#/components/liquid-glass/glass-button";
 import { Footer } from "#/components/layout/Footer";
 import { Header } from "#/components/layout/Header";
+import { GlassButton } from "#/components/liquid-glass/glass-button";
 import { Eyebrow } from "#/components/ui/Eyebrow";
 import { m } from "#/paraglide/messages";
 

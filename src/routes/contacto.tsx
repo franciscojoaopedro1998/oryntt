@@ -5,7 +5,7 @@ import { PageHero } from "#/components/layout/PageHero";
 import { ContactSection } from "#/components/sections/ContactSection";
 import { SectionTitle } from "#/components/ui/Eyebrow";
 import { Reveal } from "#/components/ui/Reveal";
-import { site } from "#/data/site";
+import { site, whatsappNumber } from "#/data/site";
 import { whyContent } from "#/data/why";
 import {
 	absoluteUrl,
@@ -35,10 +35,12 @@ export const Route = createFileRoute("/contacto")({
 						"@id": organizationId,
 						name: site.fullName,
 						email: site.email,
+						telephone: `+${whatsappNumber}`,
 						contactPoint: {
 							"@type": "ContactPoint",
 							contactType: "customer support",
 							email: site.email,
+							telephone: `+${whatsappNumber}`,
 							areaServed: "AO",
 							availableLanguage: ["Portuguese", "English"],
 						},

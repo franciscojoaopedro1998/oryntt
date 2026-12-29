@@ -1,13 +1,14 @@
-import { Mail, MapPin, MessageCircle, Send } from "lucide-react";
+import { Mail, MapPin, MessageCircle, Phone, Send } from "lucide-react";
 import { type FormEvent, useState } from "react";
 import { GlassCard } from "#/components/liquid-glass/glass-card";
 import { SectionTitle } from "#/components/ui/Eyebrow";
 import { Reveal } from "#/components/ui/Reveal";
 import {
 	type ContactSubjectId,
+	phoneDisplay,
+	phoneHref,
 	site,
 	whatsappLink,
-	whatsappNumber,
 } from "#/data/site";
 import { m } from "#/paraglide/messages";
 
@@ -21,20 +22,18 @@ interface ContactForm {
 const initialForm: ContactForm = {
 	name: "",
 	email: "",
-	subject: "partnership",
+	subject: "project",
 	message: "",
 };
 
 const subjectOptions: { id: ContactSubjectId; label: () => string }[] = [
+	{ id: "project", label: () => m.contact_subject_project() },
 	{ id: "partnership", label: () => m.contact_subject_partnership() },
 	{ id: "investment", label: () => m.contact_subject_investment() },
 	{ id: "career", label: () => m.contact_subject_career() },
 	{ id: "press", label: () => m.contact_subject_press() },
 	{ id: "other", label: () => m.contact_subject_other() },
 ];
-
-/** +244 937 489 012 */
-const whatsappDisplay = `+${whatsappNumber.slice(0, 3)} ${whatsappNumber.slice(3, 6)} ${whatsappNumber.slice(6, 9)} ${whatsappNumber.slice(9)}`;
 
 const field =
 	"w-full rounded-2xl border border-line-strong bg-bg/70 px-4 py-3 text-base text-ink transition placeholder:text-muted/70 focus:border-transparent focus:outline-2 focus:outline-cyan";
@@ -71,9 +70,10 @@ export function ContactSection({ titled = true }: { titled?: boolean }) {
 			href: `mailto:${site.email}`,
 			external: false,
 		},
+		{ icon: Phone, label: phoneDisplay, href: phoneHref, external: false },
 		{
 			icon: MessageCircle,
-			label: whatsappDisplay,
+			label: m.contact_whatsapp_label(),
 			href: whatsappLink,
 			external: true,
 		},

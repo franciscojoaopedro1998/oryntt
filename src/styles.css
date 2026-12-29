@@ -195,7 +195,42 @@
 	opacity: 1;
 }
 
+/* Technology tiles fade in when a filter changes. */
+.tech-tile {
+	animation: tile-in 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes tile-in {
+	from {
+		opacity: 0;
+		transform: translateY(10px) scale(0.98);
+	}
+}
+
+/* The pipeline panel and the service panel swap with a short rise. */
+.pipeline-panel,
+.service-panel {
+	animation: tile-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+/* Endless logo row. */
+.tech-marquee {
+	animation: marquee 70s linear infinite;
+}
+
+@keyframes marquee {
+	to {
+		transform: translateX(-50%);
+	}
+}
+
 @media (prefers-reduced-motion: reduce) {
+	.tech-marquee {
+		animation: none;
+		flex-wrap: wrap;
+		width: auto;
+	}
+
 	html {
 		scroll-behavior: auto;
 	}

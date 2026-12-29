@@ -7,6 +7,10 @@ import { HeroSection } from "#/components/sections/HeroSection";
 import { ManifestoSection } from "#/components/sections/ManifestoSection";
 import { MarqueeSection } from "#/components/sections/MarqueeSection";
 import { FeaturedProducts } from "#/components/sections/ProductsSection";
+import {
+	ServicesSection,
+	TechStrip,
+} from "#/components/sections/ServicesSection";
 import { organizationJsonLd, pageHead, productListJsonLd } from "#/lib/seo";
 import { m } from "#/paraglide/messages";
 
@@ -29,6 +33,8 @@ function HomePage() {
 				<HeroSection />
 				<MarqueeSection />
 				<FeaturedProducts />
+				<ServicesSection />
+				<TechStrip />
 				<AboutTeaser />
 				<ManifestoSection />
 				<CtaBand />

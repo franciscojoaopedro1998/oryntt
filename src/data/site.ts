@@ -28,9 +28,12 @@ export const site = {
 	location: "Angola",
 } as const;
 
-/** WhatsApp number in international format, digits only, for wa.me links. */
-export const whatsappNumber = "244937489012";
+/** Phone and WhatsApp, international format, digits only. */
+export const whatsappNumber = "244935575074";
 export const whatsappLink = `https://wa.me/${whatsappNumber}`;
+export const phoneHref = `tel:+${whatsappNumber}`;
+/** +244 935 575 074 */
+export const phoneDisplay = `+${whatsappNumber.slice(0, 3)} ${whatsappNumber.slice(3, 6)} ${whatsappNumber.slice(6, 9)} ${whatsappNumber.slice(9)}`;
 
 export const socials: SocialLink[] = [
 	{ label: "LinkedIn", href: "https://www.linkedin.com/", icon: Linkedin },
@@ -40,6 +43,7 @@ export const socials: SocialLink[] = [
 ];
 
 export type ContactSubjectId =
+	| "project"
 	| "partnership"
 	| "investment"
 	| "career"

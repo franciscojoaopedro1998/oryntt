@@ -1,8 +1,10 @@
 import { Link } from "@tanstack/react-router";
 import { BrandMark } from "#/components/brand/BrandMark";
 import { productNames } from "#/data/products";
-import { site, socials } from "#/data/site";
+import { getServices } from "#/data/services";
+import { phoneDisplay, phoneHref, site, socials } from "#/data/site";
 import { m } from "#/paraglide/messages";
+import { getLocale } from "#/paraglide/runtime";
 
 function FooterCol({
 	title,
@@ -26,16 +28,19 @@ export function Footer() {
 	const explore = [
 		{ to: "/", label: m.nav_home() },
 		{ to: "/produtos", label: m.nav_products() },
+		{ to: "/servicos", label: m.nav_services() },
+		{ to: "/tecnologias", label: m.nav_tech() },
 		{ to: "/sobre", label: m.footer_about_link() },
 		{ to: "/porque-oryntt", label: m.footer_why_link() },
 		{ to: "/contacto", label: m.nav_contact() },
 	] as const;
+	const services = getServices(getLocale());
 
 	return (
 		<footer className="relative overflow-hidden border-t border-line bg-surface/40">
 			<div className="mx-auto max-w-6xl space-y-16 px-4 pb-10 pt-20 md:px-8">
-				<div className="grid grid-cols-2 gap-x-6 gap-y-12 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
-					<div className="col-span-2 space-y-5 lg:col-span-1">
+				<div className="grid grid-cols-2 gap-x-6 gap-y-12 md:grid-cols-3 lg:grid-cols-[1.3fr_1fr_1fr_1.2fr_1.2fr]">
+					<div className="col-span-2 space-y-5 md:col-span-3 lg:col-span-1">
 						<p className="inline-flex items-center gap-px">
 							<BrandMark className="size-6" />
 							<span className="font-wordmark text-2xl leading-none">RYNTT</span>
@@ -83,10 +88,29 @@ export function Footer() {
 						))}
 					</FooterCol>
 
+					<FooterCol title={m.footer_label_services()}>
+						{services.map((sv) => (
+							<li key={sv.slug}>
+								<Link
+									to="/servicos/$slug"
+									params={{ slug: sv.slug }}
+									className={linkCls}
+								>
+									{sv.name}
+								</Link>
+							</li>
+						))}
+					</FooterCol>
+
 					<FooterCol title={m.footer_label_contact()}>
 						<li>
 							<a href={`mailto:${site.email}`} className={linkCls}>
 								{site.email}
+							</a>
+						</li>
+						<li>
+							<a href={phoneHref} className={linkCls}>
+								{phoneDisplay}
 							</a>
 						</li>
 						<li>{site.location}</li>
