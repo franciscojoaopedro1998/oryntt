@@ -135,7 +135,7 @@
   "meta_services_title": "Serviços de desenvolvimento de apps, APIs, sites e PWA — ORYNTT",
   "meta_services_description": "Desenvolvemos apps móveis cross-platform, APIs e integrações, sites e Progressive Web Apps para empresas em Angola, com a equipa que constrói os produtos da ORYNTT.",
   "meta_tech_title": "Tecnologias que usamos — ORYNTT Technologies",
-  "meta_tech_description": "React, React Native, Expo, TypeScript, Bun, Hono, Go, Rust, PostgreSQL, Docker, OpenTelemetry, Grafana, Claude Code e Codex: as tecnologias, a infraestrutura e a monitorização por trás dos produtos da ORYNTT.",
+  "meta_tech_description": "React, React Native, Expo, TypeScript, Bun, Hono, Go, Rust, PHP, PostgreSQL, Docker, Nginx, Linux, OpenTelemetry, Grafana, Claude Code e Codex: as tecnologias, a infraestrutura e a monitorização por trás dos produtos da ORYNTT.",
   "meta_service_title": "{name} em Angola — ORYNTT",
   "services_eyebrow": "Serviços",
   "services_title_1": "Construímos para si",

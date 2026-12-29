@@ -16,10 +16,13 @@ import {
 	siGsap,
 	siHono,
 	siIos,
+	siLinux,
 	siMaplibre,
 	siNetlify,
+	siNginx,
 	siNodedotjs,
 	siOpentelemetry,
+	siPhp,
 	siPostgresql,
 	siPrometheus,
 	siPwa,
@@ -283,6 +286,17 @@ export const techs: Tech[] = [
 		},
 	},
 	{
+		id: "php",
+		name: "PHP",
+		category: "backend",
+		icon: siPhp,
+		use: {
+			pt: "Sites e sistemas web no servidor",
+			en: "Server-side websites and web systems",
+		},
+	},
+
+	{
 		id: "zod",
 		name: "Zod",
 		category: "backend",
@@ -410,6 +424,34 @@ export const techs: Tech[] = [
 		use: { pt: "Histórico de cada alteração", en: "History of every change" },
 	},
 	{
+		id: "linux",
+		name: "Linux",
+		category: "devops",
+		icon: siLinux,
+		use: { pt: "Servidores de produção", en: "Production servers" },
+	},
+	{
+		id: "vps",
+		name: "VPS",
+		category: "devops",
+		mono: "VPS",
+		color: "#0f766e",
+		use: {
+			pt: "Servidores dedicados, com controlo total",
+			en: "Dedicated servers, with full control",
+		},
+	},
+	{
+		id: "nginx",
+		name: "Nginx",
+		category: "devops",
+		icon: siNginx,
+		use: {
+			pt: "Proxy reverso, HTTPS e cache",
+			en: "Reverse proxy, HTTPS and caching",
+		},
+	},
+	{
 		id: "vercel",
 		name: "Vercel",
 		category: "devops",
@@ -507,10 +549,10 @@ export const pipeline: PipelineStep[] = [
 		id: "deploy",
 		title: { pt: "Publicação", en: "Deploy" },
 		text: {
-			pt: "Publicação automática em contentores ou na edge, com HTTPS e CDN.",
-			en: "Automatic deploys to containers or the edge, with HTTPS and a CDN.",
+			pt: "Publicação automática em VPS Linux com Nginx, em contentores ou na edge, sempre com HTTPS.",
+			en: "Automatic deploys to Linux VPS with Nginx, to containers or to the edge, always with HTTPS.",
 		},
-		tech: ["docker", "vercel", "cloudflare"],
+		tech: ["docker", "linux", "nginx", "vercel"],
 	},
 	{
 		id: "monitor",
