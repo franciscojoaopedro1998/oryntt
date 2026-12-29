@@ -39,7 +39,8 @@ const whatsappDisplay = `+${whatsappNumber.slice(0, 3)} ${whatsappNumber.slice(3
 const field =
 	"w-full rounded-2xl border border-line-strong bg-bg/70 px-4 py-3 text-base text-ink transition placeholder:text-muted/70 focus:border-transparent focus:outline-2 focus:outline-cyan";
 
-export function ContactSection() {
+/** `titled={false}` on the Contact page, where the page header carries the h1. */
+export function ContactSection({ titled = true }: { titled?: boolean }) {
 	const [form, setForm] = useState<ContactForm>(initialForm);
 	const [sent, setSent] = useState(false);
 
@@ -81,28 +82,41 @@ export function ContactSection() {
 	return (
 		<section
 			id="contacto"
-			aria-labelledby="contacto-title"
-			className="relative overflow-hidden border-t border-line"
+			aria-labelledby={titled ? "contacto-title" : undefined}
+			aria-label={titled ? undefined : m.contact_form_title()}
+			className={
+				titled
+					? "relative overflow-hidden border-t border-line"
+					: "relative overflow-hidden"
+			}
 		>
 			<div
 				aria-hidden
 				className="pointer-events-none absolute -left-40 top-20 -z-10 h-[520px] w-[620px] rounded-full bg-[radial-gradient(closest-side,var(--or-glow),transparent)]"
 			/>
-			<div className="mx-auto grid max-w-6xl gap-14 px-4 py-28 md:px-8 md:py-36 lg:grid-cols-2 lg:items-start">
+			<div
+				className={
+					titled
+						? "mx-auto grid max-w-6xl gap-14 px-4 py-28 md:px-8 md:py-36 lg:grid-cols-2 lg:items-start"
+						: "mx-auto grid max-w-6xl gap-14 px-4 pb-20 md:px-8 md:pb-28 lg:grid-cols-2 lg:items-start"
+				}
+			>
 				<Reveal className="space-y-10">
-					<SectionTitle
-						id="contacto-title"
-						eyebrow={m.contact_eyebrow()}
-						title={
-							<>
-								{m.contact_title_1()}{" "}
-								<span className="text-accent-gradient">
-									{m.contact_title_2()}
-								</span>
-							</>
-						}
-						text={m.contact_p()}
-					/>
+					{titled && (
+						<SectionTitle
+							id="contacto-title"
+							eyebrow={m.contact_eyebrow()}
+							title={
+								<>
+									{m.contact_title_1()}{" "}
+									<span className="text-accent-gradient">
+										{m.contact_title_2()}
+									</span>
+								</>
+							}
+							text={m.contact_p()}
+						/>
+					)}
 
 					<ul className="space-y-3">
 						{channels.map(({ icon: Icon, label, href, external }) => (

@@ -1,4 +1,4 @@
-import { getProducts } from "#/data/products";
+import { getProducts, type Product, productSlugs } from "#/data/products";
 import { site } from "#/data/site";
 import { m } from "#/paraglide/messages";
 import {
@@ -22,19 +22,30 @@ export const ogImage = {
 	height: "1024",
 };
 
+export const organizationId = `${site.url}/#organization`;
+const websiteId = `${site.url}/#website`;
+
 interface PageSeo {
 	path: string;
 	title: string;
 	description: string;
+	/** Social card for this page; defaults to the logo. */
+	image?: { url: string; width: string; height: string; alt: string };
+	/** One or more JSON-LD nodes for this page. */
+	jsonLd?: Record<string, unknown>[];
 }
 
 /**
- * Per-page head: title, description, canonical, language alternates and the
- * Open Graph / Twitter tags that change from page to page.
+ * Per-page head: title, description, canonical, language alternates, the
+ * Open Graph / Twitter tags and the page's structured data.
  */
-export function pageHead({ path, title, description }: PageSeo) {
+export function pageHead({ path, title, description, image, jsonLd }: PageSeo) {
 	const locale = getLocale();
 	const url = absoluteUrl(path, locale);
+	const card = image ?? {
+		...ogImage,
+		alt: `${site.fullName}. ${site.tagline}`,
+	};
 
 	return {
 		meta: [
@@ -50,8 +61,13 @@ export function pageHead({ path, title, description }: PageSeo) {
 					property: "og:locale:alternate",
 					content: ogLocale[other],
 				})),
+			{ property: "og:image", content: card.url },
+			{ property: "og:image:width", content: card.width },
+			{ property: "og:image:height", content: card.height },
+			{ property: "og:image:alt", content: card.alt },
 			{ name: "twitter:title", content: title },
 			{ name: "twitter:description", content: description },
+			{ name: "twitter:image", content: card.url },
 		],
 		links: [
 			{ rel: "canonical", href: url },
@@ -66,59 +82,113 @@ export function pageHead({ path, title, description }: PageSeo) {
 				href: absoluteUrl(path, "pt"),
 			},
 		],
+		scripts: jsonLd
+			? [
+					{
+						type: "application/ld+json",
+						children: JSON.stringify({
+							"@context": "https://schema.org",
+							"@graph": jsonLd,
+						}),
+					},
+				]
+			: [],
 	};
 }
 
-/** Structured data for the home page: the company, the site and its products. */
-export function homeJsonLd() {
-	const locale = getLocale();
-	const organizationId = `${site.url}/#organization`;
-
-	return {
-		"@context": "https://schema.org",
-		"@graph": [
-			{
-				"@type": "Organization",
-				"@id": organizationId,
-				name: site.fullName,
-				alternateName: site.name,
-				url: site.url,
-				logo: `${site.url}/icon-512.png`,
-				slogan: site.tagline,
-				description: m.meta_description(),
+/** The company and the site: on every page that describes ORYNTT itself. */
+export function organizationJsonLd() {
+	return [
+		{
+			"@type": "Organization",
+			"@id": organizationId,
+			name: site.fullName,
+			alternateName: site.name,
+			url: site.url,
+			logo: `${site.url}/icon-512.png`,
+			slogan: site.tagline,
+			description: m.meta_description(),
+			email: site.email,
+			foundingLocation: { "@type": "Country", name: "Angola" },
+			address: { "@type": "PostalAddress", addressCountry: "AO" },
+			areaServed: "AO",
+			contactPoint: {
+				"@type": "ContactPoint",
+				contactType: "customer support",
 				email: site.email,
-				foundingLocation: { "@type": "Country", name: "Angola" },
-				address: { "@type": "PostalAddress", addressCountry: "AO" },
-				areaServed: "AO",
+				availableLanguage: ["Portuguese", "English"],
 			},
-			{
-				"@type": "WebSite",
-				"@id": `${site.url}/#website`,
-				name: site.fullName,
-				url: site.url,
-				inLanguage: locales,
-				publisher: { "@id": organizationId },
-			},
-			{
-				"@type": "ItemList",
-				name: m.nav_products(),
-				itemListElement: getProducts(locale).map((product, index) => ({
-					"@type": "ListItem",
-					position: index + 1,
-					item: {
-						"@type": "WebApplication",
-						name: product.name,
-						description: product.description,
-						applicationCategory: product.category,
-						operatingSystem: "Web",
-						...(product.href ? { url: product.href } : {}),
-						publisher: { "@id": organizationId },
-					},
-				})),
-			},
-		],
+		},
+		{
+			"@type": "WebSite",
+			"@id": websiteId,
+			name: site.fullName,
+			url: site.url,
+			inLanguage: locales,
+			publisher: { "@id": organizationId },
+		},
+	];
+}
+
+/** BreadcrumbList from a trail of [name, path]. */
+export function breadcrumbJsonLd(trail: [string, string][]) {
+	return {
+		"@type": "BreadcrumbList",
+		itemListElement: trail.map(([name, path], index) => ({
+			"@type": "ListItem",
+			position: index + 1,
+			name,
+			item: absoluteUrl(path),
+		})),
+	};
+}
+
+export function productPath(slug: string) {
+	return `/produtos/${slug}`;
+}
+
+/** One product as a SoftwareApplication. */
+export function productJsonLd(product: Product) {
+	const url = absoluteUrl(productPath(product.slug));
+	return {
+		"@type": "SoftwareApplication",
+		"@id": `${url}#app`,
+		name: product.name,
+		description: product.description,
+		applicationCategory: product.category,
+		operatingSystem: product.platforms.join(", "),
+		url,
+		...(product.href ? { sameAs: product.href } : {}),
+		...(product.web
+			? {
+					image: `${site.url}${product.web}`,
+					screenshot: `${site.url}${product.web}`,
+				}
+			: {}),
+		publisher: { "@id": organizationId },
+	};
+}
+
+/** All products as an ItemList pointing at their pages. */
+export function productListJsonLd(locale: Locale = getLocale()) {
+	return {
+		"@type": "ItemList",
+		name: m.nav_products(),
+		itemListElement: getProducts(locale).map((product, index) => ({
+			"@type": "ListItem",
+			position: index + 1,
+			url: absoluteUrl(productPath(product.slug)),
+			name: product.name,
+		})),
 	};
 }
 
 /** Paths listed in the sitemap, each served in every locale. */
-export const sitemapPaths = ["/", "/porque-oryntt"];
+export const sitemapPaths = [
+	"/",
+	"/produtos",
+	...productSlugs.map(productPath),
+	"/sobre",
+	"/porque-oryntt",
+	"/contacto",
+];

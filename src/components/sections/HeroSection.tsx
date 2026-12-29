@@ -1,4 +1,5 @@
-import { ArrowDown, ArrowRight } from "lucide-react";
+import { Link } from "@tanstack/react-router";
+import { ArrowRight } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { GlassButton } from "#/components/liquid-glass/glass-button";
 import { GlassCard } from "#/components/liquid-glass/glass-card";
@@ -46,12 +47,7 @@ export function HeroSection() {
 					mask: "lines",
 				});
 				const tl = gsap.timeline({ delay: 0.15 });
-				tl.from(".hero-chip", { y: 20, opacity: 0, duration: 0.8 })
-					.from(
-						title.words,
-						{ yPercent: 110, duration: 1.2, stagger: 0.07 },
-						"<0.1",
-					)
+				tl.from(title.words, { yPercent: 110, duration: 1.2, stagger: 0.07 })
 					.from(
 						".hero-sub, .hero-cta, .hero-note",
 						{ y: 24, opacity: 0, stagger: 0.08 },
@@ -142,11 +138,6 @@ export function HeroSection() {
 			</div>
 
 			<div className="mx-auto max-w-4xl space-y-7 text-center">
-				<p className="hero-chip inline-flex items-center gap-2 rounded-full border border-line bg-surface/60 px-3.5 py-1.5 text-sm text-muted backdrop-blur">
-					<span className="size-1.5 animate-pulse rounded-full bg-green" />
-					{m.hero_eyebrow()}
-				</p>
-
 				<h1
 					id="hero-title"
 					className="hero-title text-balance text-[clamp(3rem,9vw,7.4rem)] font-semibold leading-[0.95] tracking-[-0.05em]"
@@ -165,13 +156,13 @@ export function HeroSection() {
 						asChild
 						material="tinted"
 						size="lg"
-						icon={<ArrowDown aria-hidden />}
+						icon={<ArrowRight aria-hidden />}
 						className="bg-cyan text-on-accent"
 					>
-						<a href="#produtos">{m.hero_cta_primary()}</a>
+						<Link to="/produtos">{m.hero_cta_primary()}</Link>
 					</GlassButton>
 					<GlassButton asChild size="lg" icon={<ArrowRight aria-hidden />}>
-						<a href="#contacto">{m.nav_cta()}</a>
+						<Link to="/contacto">{m.nav_cta()}</Link>
 					</GlassButton>
 				</div>
 

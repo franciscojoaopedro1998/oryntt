@@ -1,9 +1,8 @@
+import { Link } from "@tanstack/react-router";
 import { BrandMark } from "#/components/brand/BrandMark";
 import { productNames } from "#/data/products";
 import { site, socials } from "#/data/site";
-import { useHomeHref } from "#/lib/home-href";
 import { m } from "#/paraglide/messages";
-import { localizeHref } from "#/paraglide/runtime";
 
 function FooterCol({
 	title,
@@ -24,15 +23,13 @@ const linkCls = "transition hover:text-ink";
 
 export function Footer() {
 	const year = new Date().getFullYear();
-	const homeHref = useHomeHref();
-
 	const explore = [
-		{ href: homeHref("inicio"), label: m.nav_home() },
-		{ href: homeHref("produtos"), label: m.nav_products() },
-		{ href: homeHref("sobre"), label: m.footer_about_link() },
-		{ href: homeHref("principios"), label: m.footer_philosophy_link() },
-		{ href: localizeHref("/porque-oryntt"), label: m.footer_why_link() },
-	];
+		{ to: "/", label: m.nav_home() },
+		{ to: "/produtos", label: m.nav_products() },
+		{ to: "/sobre", label: m.footer_about_link() },
+		{ to: "/porque-oryntt", label: m.footer_why_link() },
+		{ to: "/contacto", label: m.nav_contact() },
+	] as const;
 
 	return (
 		<footer className="relative overflow-hidden border-t border-line bg-surface/40">
@@ -64,32 +61,24 @@ export function Footer() {
 
 					<FooterCol title={m.footer_label_explore()}>
 						{explore.map((link) => (
-							<li key={link.href}>
-								<a href={link.href} className={linkCls}>
+							<li key={link.to}>
+								<Link to={link.to} className={linkCls}>
 									{link.label}
-								</a>
+								</Link>
 							</li>
 						))}
 					</FooterCol>
 
 					<FooterCol title={m.footer_label_products()}>
 						{productNames.map((p) => (
-							<li key={p.name}>
-								{p.href ? (
-									<a
-										href={p.href}
-										target="_blank"
-										rel="noreferrer"
-										className={linkCls}
-									>
-										{p.name}
-									</a>
-								) : (
-									<span>
-										{p.name}{" "}
-										<span className="text-xs">· {m.product_status_soon()}</span>
-									</span>
-								)}
+							<li key={p.slug}>
+								<Link
+									to="/produtos/$slug"
+									params={{ slug: p.slug }}
+									className={linkCls}
+								>
+									{p.name}
+								</Link>
 							</li>
 						))}
 					</FooterCol>

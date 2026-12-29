@@ -1,16 +1,21 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { ArrowRight, ArrowUpRight, MessageCircle } from "lucide-react";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowUpRight } from "lucide-react";
 import type { CSSProperties } from "react";
 import { Footer } from "#/components/layout/Footer";
 import { Header } from "#/components/layout/Header";
-import { GlassButton } from "#/components/liquid-glass/glass-button";
-import { Eyebrow, SectionTitle } from "#/components/ui/Eyebrow";
+import { PageHero } from "#/components/layout/PageHero";
+import { CtaBand } from "#/components/sections/CtaBand";
+import { SectionTitle } from "#/components/ui/Eyebrow";
 import { Reveal } from "#/components/ui/Reveal";
 import { getProducts } from "#/data/products";
-import { whatsappLink } from "#/data/site";
 import { whyContent } from "#/data/why";
-import { useHomeHref } from "#/lib/home-href";
-import { pageHead } from "#/lib/seo";
+import {
+	absoluteUrl,
+	breadcrumbJsonLd,
+	organizationId,
+	pageHead,
+} from "#/lib/seo";
+import { m } from "#/paraglide/messages";
 import { getLocale } from "#/paraglide/runtime";
 
 export const Route = createFileRoute("/porque-oryntt")({
@@ -20,6 +25,20 @@ export const Route = createFileRoute("/porque-oryntt")({
 			path: "/porque-oryntt",
 			title: meta.title,
 			description: meta.description,
+			jsonLd: [
+				{
+					"@type": "WebPage",
+					"@id": `${absoluteUrl("/porque-oryntt")}#page`,
+					url: absoluteUrl("/porque-oryntt"),
+					name: meta.title,
+					description: meta.description,
+					about: { "@id": organizationId },
+				},
+				breadcrumbJsonLd([
+					[m.nav_home(), "/"],
+					[m.footer_why_link(), "/porque-oryntt"],
+				]),
+			],
 		});
 	},
 	component: WhyPage,
@@ -28,31 +47,21 @@ export const Route = createFileRoute("/porque-oryntt")({
 function WhyPage() {
 	const locale = getLocale();
 	const content = whyContent[locale];
-	const homeHref = useHomeHref();
-	const liveProducts = getProducts(locale).filter((p) => p.href);
+	const products = getProducts(locale);
 
 	return (
 		<>
 			<Header />
 			<main>
-				<section className="relative overflow-hidden px-4 pb-20 pt-20 md:px-8 md:pt-28">
-					<div
-						aria-hidden
-						className="pointer-events-none absolute inset-0 -z-10"
-					>
-						<div className="bg-grid absolute inset-0" />
-						<div className="absolute left-[20%] top-[-20%] h-[560px] w-[820px] rounded-full bg-[radial-gradient(closest-side,var(--or-glow),transparent)]" />
-					</div>
-					<Reveal className="mx-auto max-w-6xl space-y-8">
-						<Eyebrow>{content.eyebrow}</Eyebrow>
-						<h1 className="max-w-4xl text-balance text-[clamp(2.6rem,6vw,5rem)] font-semibold leading-[1] tracking-[-0.045em]">
-							{content.title}
-						</h1>
-						<p className="max-w-2xl text-pretty text-xl leading-relaxed text-muted">
-							{content.lead}
-						</p>
-					</Reveal>
-				</section>
+				<PageHero
+					trail={[
+						{ label: m.nav_home(), to: "/" },
+						{ label: m.footer_why_link() },
+					]}
+					eyebrow={content.eyebrow}
+					title={content.title}
+					lead={content.lead}
+				/>
 
 				<section
 					aria-labelledby="why-reasons"
@@ -101,12 +110,11 @@ function WhyPage() {
 							/>
 						</Reveal>
 						<ul className="grid gap-px overflow-hidden rounded-[28px] border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
-							{liveProducts.map((product) => (
+							{products.map((product) => (
 								<li key={product.slug} className="bg-bg">
-									<a
-										href={product.href ?? undefined}
-										target="_blank"
-										rel="noreferrer"
+									<Link
+										to="/produtos/$slug"
+										params={{ slug: product.slug }}
 										style={{ "--accent": product.accent } as CSSProperties}
 										className="group flex h-full flex-col gap-2 p-6 transition hover:bg-[radial-gradient(100%_100%_at_0%_0%,color-mix(in_srgb,var(--accent)_22%,transparent),transparent_70%)]"
 									>
@@ -120,7 +128,7 @@ function WhyPage() {
 										<span className="text-sm text-muted">
 											{product.category}
 										</span>
-									</a>
+									</Link>
 								</li>
 							))}
 						</ul>
@@ -158,38 +166,7 @@ function WhyPage() {
 					</ol>
 				</section>
 
-				<section className="px-4 pb-28 md:px-8">
-					<Reveal className="mx-auto max-w-6xl">
-						<div className="relative flex flex-col gap-8 overflow-hidden rounded-[32px] border border-line bg-[radial-gradient(120%_120%_at_100%_0%,var(--or-glow),transparent_60%)] p-8 md:flex-row md:items-center md:justify-between md:p-12">
-							<div className="max-w-xl space-y-4">
-								<h2 className="text-balance text-4xl font-semibold tracking-[-0.035em]">
-									{content.closeTitle}
-								</h2>
-								<p className="text-lg text-muted">{content.closeText}</p>
-							</div>
-							<div className="flex flex-col gap-3 sm:flex-row">
-								<GlassButton
-									asChild
-									material="tinted"
-									size="lg"
-									icon={<ArrowRight aria-hidden />}
-									className="bg-cyan text-on-accent"
-								>
-									<a href={homeHref("contacto")}>{content.closeCta}</a>
-								</GlassButton>
-								<GlassButton
-									asChild
-									size="lg"
-									icon={<MessageCircle aria-hidden />}
-								>
-									<a href={whatsappLink} target="_blank" rel="noreferrer">
-										{content.whatsapp}
-									</a>
-								</GlassButton>
-							</div>
-						</div>
-					</Reveal>
-				</section>
+				<CtaBand />
 			</main>
 			<Footer />
 		</>

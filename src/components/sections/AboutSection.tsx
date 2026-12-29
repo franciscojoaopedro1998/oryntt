@@ -1,29 +1,56 @@
+import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { BrandMark } from "#/components/brand/BrandMark";
+import { GlassButton } from "#/components/liquid-glass/glass-button";
 import { SectionTitle } from "#/components/ui/Eyebrow";
 import { Reveal } from "#/components/ui/Reveal";
 import { m } from "#/paraglide/messages";
-import { localizeHref } from "#/paraglide/runtime";
 
-/** What ORYNTT does and why it exists, in one section. */
-export function AboutSection() {
+const introTitle = () => (
+	<>
+		{m.intro_title_1()}{" "}
+		<span className="text-accent-gradient">{m.intro_title_2()}</span>{" "}
+		{m.intro_title_3()}
+	</>
+);
+
+/** Home: what ORYNTT does, in a few lines, and the way to the About page. */
+export function AboutTeaser() {
 	return (
 		<section
-			id="sobre"
 			aria-labelledby="sobre-title"
-			className="mx-auto max-w-6xl space-y-14 px-4 pb-28 pt-4 md:px-8 md:pb-36"
+			className="mx-auto grid max-w-6xl gap-10 px-4 pb-28 md:px-8 md:pb-36 lg:grid-cols-[1.3fr_1fr] lg:items-end"
 		>
 			<Reveal>
 				<SectionTitle
 					id="sobre-title"
 					eyebrow={m.intro_eyebrow()}
-					title={
-						<>
-							{m.intro_title_1()}{" "}
-							<span className="text-accent-gradient">{m.intro_title_2()}</span>{" "}
-							{m.intro_title_3()}
-						</>
-					}
+					title={introTitle()}
+					text={m.intro_p_1()}
+				/>
+			</Reveal>
+			<Reveal delay={120} className="space-y-6">
+				<p className="text-lg leading-relaxed text-muted">{m.intro_p_2()}</p>
+				<GlassButton asChild size="lg" icon={<ArrowRight aria-hidden />}>
+					<Link to="/sobre">{m.home_about_cta()}</Link>
+				</GlassButton>
+			</Reveal>
+		</section>
+	);
+}
+
+/** About page: what ORYNTT does and why it exists. */
+export function AboutStory() {
+	return (
+		<section
+			aria-labelledby="sobre-story"
+			className="mx-auto max-w-6xl space-y-14 px-4 py-20 md:px-8 md:py-28"
+		>
+			<Reveal>
+				<SectionTitle
+					id="sobre-story"
+					eyebrow={m.intro_eyebrow()}
+					title={introTitle()}
 					text={m.intro_p_1()}
 				/>
 			</Reveal>
@@ -53,16 +80,16 @@ export function AboutSection() {
 							<p>{m.about_p_2()}</p>
 							<p>{m.intro_p_2()}</p>
 						</div>
-						<a
-							href={localizeHref("/porque-oryntt")}
+						<Link
+							to="/porque-oryntt"
 							className="group inline-flex items-center gap-2 font-semibold text-ink"
 						>
-							{m.intro_link()}
+							{m.footer_why_link()}
 							<ArrowRight
 								size={18}
 								className="transition group-hover:translate-x-1"
 							/>
-						</a>
+						</Link>
 					</article>
 				</Reveal>
 			</div>

@@ -1,3 +1,4 @@
+import { Link, useLocation } from "@tanstack/react-router";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Brand } from "#/components/brand/Brand";
@@ -5,16 +6,22 @@ import { GlassButton } from "#/components/liquid-glass/glass-button";
 import { GlassCard } from "#/components/liquid-glass/glass-card";
 import { LangSwitch } from "#/components/ui/LangSwitch";
 import { ThemeToggle } from "#/components/ui/ThemeToggle";
-import { useHomeHref } from "#/lib/home-href";
 import { cn } from "#/lib/utils";
 import { m } from "#/paraglide/messages";
-import { localizeHref } from "#/paraglide/runtime";
+
+const NAV = [
+	{ to: "/", label: () => m.nav_home(), exact: true },
+	{ to: "/produtos", label: () => m.nav_products(), exact: false },
+	{ to: "/sobre", label: () => m.nav_about(), exact: false },
+	{ to: "/porque-oryntt", label: () => m.footer_why_link(), exact: false },
+	{ to: "/contacto", label: () => m.nav_contact(), exact: false },
+] as const;
 
 /** A glass pill floating over the page; without WebGL2 it falls back to CSS frosted glass. */
 export function Header() {
 	const [open, setOpen] = useState(false);
 	const [compact, setCompact] = useState(false);
-	const homeHref = useHomeHref();
+	const { pathname } = useLocation();
 
 	useEffect(() => {
 		const onScroll = () => setCompact(window.scrollY > 24);
@@ -23,19 +30,16 @@ export function Header() {
 		return () => window.removeEventListener("scroll", onScroll);
 	}, []);
 
+	// Close the mobile menu when the page changes.
+	// biome-ignore lint/correctness/useExhaustiveDependencies: runs on navigation
+	useEffect(() => setOpen(false), [pathname]);
+
 	useEffect(() => {
 		if (!open) return;
 		const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
 		window.addEventListener("keydown", onKey);
 		return () => window.removeEventListener("keydown", onKey);
 	}, [open]);
-
-	const links = [
-		{ href: homeHref("produtos"), label: m.nav_products() },
-		{ href: homeHref("sobre"), label: m.nav_about() },
-		{ href: homeHref("principios"), label: m.nav_principles() },
-		{ href: localizeHref("/porque-oryntt"), label: m.footer_why_link() },
-	];
 
 	return (
 		<header
@@ -53,17 +57,22 @@ export function Header() {
 				<Brand />
 
 				<nav
-					className="hidden items-center gap-7 text-sm text-muted lg:flex"
+					className="hidden items-center gap-1 text-sm text-muted lg:flex"
 					aria-label={m.nav_aria_primary()}
 				>
-					{links.map((link) => (
-						<a
-							key={link.href}
-							href={link.href}
-							className="transition hover:text-ink"
+					{NAV.map((item) => (
+						<Link
+							key={item.to}
+							to={item.to}
+							activeOptions={{ exact: item.exact }}
+							className="rounded-full px-3.5 py-1.5 transition hover:text-ink"
+							activeProps={{
+								className: "bg-ink/[0.07] text-ink",
+								"aria-current": "page",
+							}}
 						>
-							{link.label}
-						</a>
+							{item.label()}
+						</Link>
 					))}
 				</nav>
 
@@ -80,7 +89,7 @@ export function Header() {
 							icon={<ArrowUpRight aria-hidden />}
 							className="bg-cyan text-on-accent"
 						>
-							<a href={homeHref("contacto")}>{m.nav_cta()}</a>
+							<Link to="/contacto">{m.nav_cta()}</Link>
 						</GlassButton>
 					</span>
 					<button
@@ -102,23 +111,20 @@ export function Header() {
 					className="mx-auto mt-2 max-w-6xl rounded-3xl p-3 lg:hidden"
 				>
 					<nav className="flex flex-col" aria-label={m.nav_aria_primary()}>
-						{links.map((link) => (
-							<a
-								key={link.href}
-								href={link.href}
-								onClick={() => setOpen(false)}
+						{NAV.map((item) => (
+							<Link
+								key={item.to}
+								to={item.to}
+								activeOptions={{ exact: item.exact }}
 								className="rounded-2xl px-4 py-3 text-base font-medium transition hover:bg-ink/5"
+								activeProps={{
+									className: "text-accent-soft",
+									"aria-current": "page",
+								}}
 							>
-								{link.label}
-							</a>
+								{item.label()}
+							</Link>
 						))}
-						<a
-							href={homeHref("contacto")}
-							onClick={() => setOpen(false)}
-							className="mt-2 rounded-2xl bg-cyan px-4 py-3 text-center text-base font-semibold text-on-accent"
-						>
-							{m.nav_cta()}
-						</a>
 						<LangSwitch className="mt-3 self-center sm:hidden" />
 					</nav>
 				</GlassCard>
