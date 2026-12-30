@@ -168,5 +168,14 @@
   "tech_human_title": "Human review",
   "tech_human_text": "Nothing reaches production without a person's approval.",
   "footer_label_services": "Services",
-  "footer_label_company": "Company"
+  "footer_label_company": "Company",
+  "footer_back_to_top": "Back to top",
+  "footer_privacy_link": "Privacy policy",
+  "contact_privacy_link": "How we handle your data.",
+  "proof_eyebrow": "Who trusts us",
+  "proof_title": "Companies already building with us.",
+  "proof_clients_label": "Clients",
+  "team_eyebrow": "Team",
+  "team_title": "The people behind ORYNTT.",
+  "team_text": "A small team that talks to you directly, from the first sketch to launch."
 }

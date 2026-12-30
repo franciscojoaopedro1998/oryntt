@@ -197,4 +197,5 @@ export const sitemapPaths = [
 	"/sobre",
 	"/porque-oryntt",
 	"/contacto",
+	"/privacidade",
 ];

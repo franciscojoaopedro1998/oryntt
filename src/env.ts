@@ -14,6 +14,10 @@ export const env = createEnv({
 
 	client: {
 		VITE_APP_TITLE: z.string().min(1).optional(),
+		/** Umami website id. Without it, no analytics script is loaded. */
+		VITE_UMAMI_WEBSITE_ID: z.string().uuid().optional(),
+		/** Umami script, for a self-hosted instance. Defaults to Umami Cloud. */
+		VITE_UMAMI_SCRIPT_URL: z.string().url().optional(),
 	},
 
 	/**

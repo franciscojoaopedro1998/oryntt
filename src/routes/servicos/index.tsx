@@ -4,6 +4,8 @@ import { Footer } from "#/components/layout/Footer";
 import { Header } from "#/components/layout/Header";
 import { PageHero } from "#/components/layout/PageHero";
 import { CtaBand } from "#/components/sections/CtaBand";
+import { ProcessSection } from "#/components/sections/ProcessSection";
+import { ProofSection } from "#/components/sections/ProofSection";
 import { ServiceExplorer } from "#/components/services/ServiceExplorer";
 import { Pipeline } from "#/components/tech/Pipeline";
 import { TechLogo } from "#/components/tech/TechLogo";
@@ -11,7 +13,6 @@ import { SectionTitle } from "#/components/ui/Eyebrow";
 import { Reveal } from "#/components/ui/Reveal";
 import { getServices, includedContent } from "#/data/services";
 import { techById } from "#/data/tech";
-import { whyContent } from "#/data/why";
 import {
 	absoluteUrl,
 	breadcrumbJsonLd,
@@ -59,7 +60,6 @@ export const Route = createFileRoute("/servicos/")({
 function ServicesPage() {
 	const locale = getLocale();
 	const included = includedContent[locale];
-	const { steps, processTitle } = whyContent[locale];
 
 	return (
 		<>
@@ -168,36 +168,8 @@ function ServicesPage() {
 					</Reveal>
 				</section>
 
-				<section
-					aria-labelledby="process-title"
-					className="mx-auto max-w-6xl space-y-12 px-4 pb-28 md:px-8"
-				>
-					<Reveal>
-						<SectionTitle
-							id="process-title"
-							eyebrow={m.services_eyebrow()}
-							title={processTitle}
-						/>
-					</Reveal>
-					<ol className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-						{steps.map((step, i) => (
-							<li key={step.title}>
-								<Reveal
-									delay={i * 80}
-									className="h-full space-y-3 rounded-[28px] border border-line p-7"
-								>
-									<span className="text-blade block text-5xl font-semibold tracking-tight">
-										{String(i + 1).padStart(2, "0")}
-									</span>
-									<h3 className="pt-2 text-xl font-semibold tracking-tight">
-										{step.title}
-									</h3>
-									<p className="leading-relaxed text-muted">{step.text}</p>
-								</Reveal>
-							</li>
-						))}
-					</ol>
-				</section>
+				<ProcessSection />
+				<ProofSection />
 
 				<CtaBand />
 			</main>

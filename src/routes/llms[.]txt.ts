@@ -81,6 +81,7 @@ function llmsTxt() {
 		"",
 		"## Optional",
 		"",
+		`- [Política de privacidade](${url("/privacidade")}): como tratamos os dados de quem visita o site e nos contacta.`,
 		`- [Sitemap](${site.url}/sitemap.xml): every page, in Portuguese and English.`,
 		"",
 	];

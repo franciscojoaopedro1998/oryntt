@@ -5,11 +5,6 @@ export interface WhyReason {
 	text: string;
 }
 
-export interface WhyStep {
-	title: string;
-	text: string;
-}
-
 export interface WhyContent {
 	meta: { title: string; description: string };
 	eyebrow: string;
@@ -19,8 +14,6 @@ export interface WhyContent {
 	reasons: WhyReason[];
 	builtTitle: string;
 	builtText: string;
-	processTitle: string;
-	steps: WhyStep[];
 	closeTitle: string;
 	closeText: string;
 	closeCta: string;
@@ -64,25 +57,6 @@ export const whyContent: Record<Locale, WhyContent> = {
 		builtTitle: "Já construímos e operamos",
 		builtText:
 			"Estes são produtos da ORYNTT em uso, não exemplos de portefólio.",
-		processTitle: "Como trabalhamos",
-		steps: [
-			{
-				title: "Conversa",
-				text: "Partilha a ideia, o problema e o público. Dizemos-lhe com franqueza se faz sentido e por onde começar.",
-			},
-			{
-				title: "Descoberta",
-				text: "Definimos o âmbito, o primeiro produto mínimo e as prioridades, para que cada semana tenha um objetivo claro.",
-			},
-			{
-				title: "Construção",
-				text: "Desenvolvemos em ciclos curtos, com versões que pode testar no telemóvel e no computador.",
-			},
-			{
-				title: "Lançamento e evolução",
-				text: "Publicamos, medimos o que acontece com os utilizadores e continuamos a melhorar o produto.",
-			},
-		],
 		closeTitle: "Tem um projeto em mente?",
 		closeText:
 			"Conte-nos a ideia. Respondemos com os próximos passos, sem compromisso.",
@@ -123,25 +97,6 @@ export const whyContent: Record<Locale, WhyContent> = {
 		],
 		builtTitle: "Products we have built and run",
 		builtText: "These are ORYNTT products in use, not portfolio examples.",
-		processTitle: "How we work",
-		steps: [
-			{
-				title: "Conversation",
-				text: "Share the idea, the problem and the audience. We will tell you honestly whether it makes sense and where to start.",
-			},
-			{
-				title: "Discovery",
-				text: "We define the scope, the first minimum product and the priorities, so every week has a clear goal.",
-			},
-			{
-				title: "Build",
-				text: "We develop in short cycles, with versions you can test on your phone and computer.",
-			},
-			{
-				title: "Launch and growth",
-				text: "We publish, measure what users do and keep improving the product.",
-			},
-		],
 		closeTitle: "Have a project in mind?",
 		closeText:
 			"Tell us the idea. We will reply with the next steps, with no commitment.",

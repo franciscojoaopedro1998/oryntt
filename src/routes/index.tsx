@@ -7,6 +7,7 @@ import { HeroSection } from "#/components/sections/HeroSection";
 import { ManifestoSection } from "#/components/sections/ManifestoSection";
 import { MarqueeSection } from "#/components/sections/MarqueeSection";
 import { FeaturedProducts } from "#/components/sections/ProductsSection";
+import { ProofSection } from "#/components/sections/ProofSection";
 import {
 	ServicesSection,
 	TechStrip,
@@ -34,6 +35,7 @@ function HomePage() {
 				<MarqueeSection />
 				<FeaturedProducts />
 				<ServicesSection />
+				<ProofSection />
 				<TechStrip />
 				<AboutTeaser />
 				<ManifestoSection />

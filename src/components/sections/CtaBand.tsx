@@ -26,10 +26,17 @@ export function CtaBand() {
 							icon={<ArrowRight aria-hidden />}
 							className="bg-cyan text-on-accent"
 						>
-							<Link to="/contacto">{m.nav_cta()}</Link>
+							<Link to="/contacto" data-umami-event="cta-contact">
+								{m.nav_cta()}
+							</Link>
 						</GlassButton>
 						<GlassButton asChild size="lg" icon={<MessageCircle aria-hidden />}>
-							<a href={whatsappLink} target="_blank" rel="noreferrer">
+							<a
+								href={whatsappLink}
+								target="_blank"
+								rel="noreferrer"
+								data-umami-event="whatsapp"
+							>
 								{m.cta_whatsapp()}
 							</a>
 						</GlassButton>

@@ -168,5 +168,14 @@
   "tech_human_title": "Revisão humana",
   "tech_human_text": "Nada chega a produção sem aprovação de uma pessoa.",
   "footer_label_services": "Serviços",
-  "footer_label_company": "Empresa"
+  "footer_label_company": "Empresa",
+  "footer_back_to_top": "Voltar ao topo",
+  "footer_privacy_link": "Política de privacidade",
+  "contact_privacy_link": "Como tratamos os seus dados.",
+  "proof_eyebrow": "Quem confia em nós",
+  "proof_title": "Empresas que já constroem connosco.",
+  "proof_clients_label": "Clientes",
+  "team_eyebrow": "Equipa",
+  "team_title": "As pessoas por trás da ORYNTT.",
+  "team_text": "Uma equipa pequena, que fala directamente consigo do primeiro esboço ao lançamento."
 }

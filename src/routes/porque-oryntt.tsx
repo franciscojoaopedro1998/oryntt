@@ -5,6 +5,7 @@ import { Footer } from "#/components/layout/Footer";
 import { Header } from "#/components/layout/Header";
 import { PageHero } from "#/components/layout/PageHero";
 import { CtaBand } from "#/components/sections/CtaBand";
+import { ProcessSection } from "#/components/sections/ProcessSection";
 import { SectionTitle } from "#/components/ui/Eyebrow";
 import { Reveal } from "#/components/ui/Reveal";
 import { getProducts } from "#/data/products";
@@ -135,36 +136,7 @@ function WhyPage() {
 					</div>
 				</section>
 
-				<section
-					aria-labelledby="why-process"
-					className="mx-auto max-w-6xl space-y-12 px-4 py-20 md:px-8 md:py-28"
-				>
-					<Reveal>
-						<SectionTitle
-							id="why-process"
-							eyebrow={content.eyebrow}
-							title={content.processTitle}
-						/>
-					</Reveal>
-					<ol className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-						{content.steps.map((step, i) => (
-							<li key={step.title}>
-								<Reveal
-									delay={i * 80}
-									className="h-full space-y-3 rounded-[28px] border border-line p-7"
-								>
-									<span className="text-blade block text-5xl font-semibold tracking-tight">
-										{String(i + 1).padStart(2, "0")}
-									</span>
-									<h3 className="pt-2 text-xl font-semibold tracking-tight">
-										{step.title}
-									</h3>
-									<p className="leading-relaxed text-muted">{step.text}</p>
-								</Reveal>
-							</li>
-						))}
-					</ol>
-				</section>
+				<ProcessSection />
 
 				<CtaBand />
 			</main>

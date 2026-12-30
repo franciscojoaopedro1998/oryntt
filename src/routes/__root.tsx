@@ -8,6 +8,7 @@ import {
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
 import { NotFound } from "#/components/layout/NotFound";
 import { site } from "#/data/site";
+import { env } from "#/env";
 import { ogImage } from "#/lib/seo";
 import { m } from "#/paraglide/messages";
 import { getLocale } from "#/paraglide/runtime";
@@ -87,6 +88,18 @@ const THEME_BOOTSTRAP = `(function () {
   }
 })();`;
 
+/**
+ * Umami: cookie-free, aggregate visit counts (see /privacidade). Only loads when
+ * a website id is configured, and only counts visits on the real domain.
+ */
+const umami = env.VITE_UMAMI_WEBSITE_ID
+	? {
+			src: env.VITE_UMAMI_SCRIPT_URL ?? "https://cloud.umami.is/script.js",
+			id: env.VITE_UMAMI_WEBSITE_ID,
+			domains: new URL(site.url).hostname,
+		}
+	: null;
+
 function RootDocument({ children }: { children: React.ReactNode }) {
 	return (
 		// The theme bootstrap script sets `data-theme` before hydration — a
@@ -98,6 +111,14 @@ function RootDocument({ children }: { children: React.ReactNode }) {
 				    input — pre-paint theme bootstrap must run before React hydrates */}
 				<script dangerouslySetInnerHTML={{ __html: THEME_BOOTSTRAP }} />
 				<HeadContent />
+				{umami && (
+					<script
+						defer
+						src={umami.src}
+						data-website-id={umami.id}
+						data-domains={umami.domains}
+					/>
+				)}
 			</head>
 			<body>
 				{children}

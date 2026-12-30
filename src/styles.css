@@ -213,6 +213,20 @@
 	animation: tile-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
+/* The process steps hang on one blade line, seen in the gaps between cards. */
+@media (min-width: 64rem) {
+	.process-track::before {
+		content: "";
+		position: absolute;
+		inset-inline: 2rem;
+		top: 2.85rem;
+		height: 2px;
+		border-radius: 2px;
+		background: linear-gradient(90deg, var(--or-cyan), var(--or-green));
+		opacity: 0.6;
+	}
+}
+
 /* Endless logo row. */
 .tech-marquee {
 	animation: marquee 70s linear infinite;

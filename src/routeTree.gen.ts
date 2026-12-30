@@ -14,6 +14,7 @@ import { Route as ContactoRouteImport } from './routes/contacto'
 import { Route as LlmDottxtRouteImport } from './routes/llm[.]txt'
 import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
 import { Route as PorqueOrynttRouteImport } from './routes/porque-oryntt'
+import { Route as PrivacidadeRouteImport } from './routes/privacidade'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SobreRouteImport } from './routes/sobre'
@@ -46,6 +47,11 @@ const LlmsDottxtRoute = LlmsDottxtRouteImport.update({
 const PorqueOrynttRoute = PorqueOrynttRouteImport.update({
   id: '/porque-oryntt',
   path: '/porque-oryntt',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacidadeRoute = PrivacidadeRouteImport.update({
+  id: '/privacidade',
+  path: '/privacidade',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RobotsDottxtRoute = RobotsDottxtRouteImport.update({
@@ -95,6 +101,7 @@ export interface FileRoutesByFullPath {
   '/llm.txt': typeof LlmDottxtRoute
   '/llms.txt': typeof LlmsDottxtRoute
   '/porque-oryntt': typeof PorqueOrynttRoute
+  '/privacidade': typeof PrivacidadeRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sobre': typeof SobreRoute
@@ -110,6 +117,7 @@ export interface FileRoutesByTo {
   '/llm.txt': typeof LlmDottxtRoute
   '/llms.txt': typeof LlmsDottxtRoute
   '/porque-oryntt': typeof PorqueOrynttRoute
+  '/privacidade': typeof PrivacidadeRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sobre': typeof SobreRoute
@@ -126,6 +134,7 @@ export interface FileRoutesById {
   '/llm.txt': typeof LlmDottxtRoute
   '/llms.txt': typeof LlmsDottxtRoute
   '/porque-oryntt': typeof PorqueOrynttRoute
+  '/privacidade': typeof PrivacidadeRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sobre': typeof SobreRoute
@@ -143,6 +152,7 @@ export interface FileRouteTypes {
     | '/llm.txt'
     | '/llms.txt'
     | '/porque-oryntt'
+    | '/privacidade'
     | '/robots.txt'
     | '/sitemap.xml'
     | '/sobre'
@@ -158,6 +168,7 @@ export interface FileRouteTypes {
     | '/llm.txt'
     | '/llms.txt'
     | '/porque-oryntt'
+    | '/privacidade'
     | '/robots.txt'
     | '/sitemap.xml'
     | '/sobre'
@@ -173,6 +184,7 @@ export interface FileRouteTypes {
     | '/llm.txt'
     | '/llms.txt'
     | '/porque-oryntt'
+    | '/privacidade'
     | '/robots.txt'
     | '/sitemap.xml'
     | '/sobre'
@@ -189,6 +201,7 @@ export interface RootRouteChildren {
   LlmDottxtRoute: typeof LlmDottxtRoute
   LlmsDottxtRoute: typeof LlmsDottxtRoute
   PorqueOrynttRoute: typeof PorqueOrynttRoute
+  PrivacidadeRoute: typeof PrivacidadeRoute
   RobotsDottxtRoute: typeof RobotsDottxtRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SobreRoute: typeof SobreRoute
@@ -234,6 +247,13 @@ declare module '@tanstack/react-router' {
       path: '/porque-oryntt'
       fullPath: '/porque-oryntt'
       preLoaderRoute: typeof PorqueOrynttRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacidade': {
+      id: '/privacidade'
+      path: '/privacidade'
+      fullPath: '/privacidade'
+      preLoaderRoute: typeof PrivacidadeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/robots.txt': {
@@ -301,6 +321,7 @@ const rootRouteChildren: RootRouteChildren = {
   LlmDottxtRoute: LlmDottxtRoute,
   LlmsDottxtRoute: LlmsDottxtRoute,
   PorqueOrynttRoute: PorqueOrynttRoute,
+  PrivacidadeRoute: PrivacidadeRoute,
   RobotsDottxtRoute: RobotsDottxtRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   SobreRoute: SobreRoute,
