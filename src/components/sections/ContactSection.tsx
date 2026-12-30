@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import { Mail, MapPin, MessageCircle, Phone, Send } from "lucide-react";
 import { type FormEvent, useState } from "react";
 import { GlassCard } from "#/components/liquid-glass/glass-card";
@@ -59,6 +60,7 @@ export function ContactSection({ titled = true }: { titled?: boolean }) {
 				message: form.message,
 			}),
 		);
+		window.umami?.track("contact-form", { subject: form.subject });
 		window.location.href = `mailto:${site.email}?subject=${subject}&body=${body}`;
 		setSent(true);
 	};
@@ -69,13 +71,21 @@ export function ContactSection({ titled = true }: { titled?: boolean }) {
 			label: site.email,
 			href: `mailto:${site.email}`,
 			external: false,
+			event: "email",
 		},
-		{ icon: Phone, label: phoneDisplay, href: phoneHref, external: false },
+		{
+			icon: Phone,
+			label: phoneDisplay,
+			href: phoneHref,
+			external: false,
+			event: "phone",
+		},
 		{
 			icon: MessageCircle,
 			label: m.contact_whatsapp_label(),
 			href: whatsappLink,
 			external: true,
+			event: "whatsapp",
 		},
 	];
 
@@ -119,10 +129,11 @@ export function ContactSection({ titled = true }: { titled?: boolean }) {
 					)}
 
 					<ul className="space-y-3">
-						{channels.map(({ icon: Icon, label, href, external }) => (
+						{channels.map(({ icon: Icon, label, href, external, event }) => (
 							<li key={href}>
 								<a
 									href={href}
+									data-umami-event={event}
 									{...(external ? { target: "_blank", rel: "noreferrer" } : {})}
 									className="group flex items-center gap-4 rounded-2xl border border-line p-4 transition hover:border-line-strong hover:bg-surface"
 								>
@@ -225,7 +236,15 @@ export function ContactSection({ titled = true }: { titled?: boolean }) {
 								<Send size={16} aria-hidden />
 							</button>
 
-							<p className="text-sm text-muted">{m.contact_note()}</p>
+							<p className="text-sm text-muted">
+								{m.contact_note()}{" "}
+								<Link
+									to="/privacidade"
+									className="underline decoration-line-strong underline-offset-4 transition hover:text-ink"
+								>
+									{m.contact_privacy_link()}
+								</Link>
+							</p>
 						</form>
 					</GlassCard>
 				</Reveal>

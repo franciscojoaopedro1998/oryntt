@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "@fontsource-variable/manrope";
+@import "@fontsource-variable/archivo/wdth.css";
 
 /* `dark:` follows the theme chosen on the site (data-theme), not only the
    system one. The liquid glass reads it too. */
@@ -7,8 +8,8 @@
 
 /* ─────────────────────────────────────────────
    Tokens
-   The palette comes from the ORYNTT logo: night blue, the cyan of
-   "Technologies" and the blade that runs from cyan to green.
+   The palette comes from the ORYNTT logo: night blue, the cyan accent
+   and the blade that runs from cyan to green.
    The same "calm premium" recipe as the Wi Dei and Oryntt Studio
    landings: solid surfaces, thin lines, one source of light.
    Dark is the default; the toggle sets data-theme on <html>.
@@ -67,7 +68,7 @@
 @theme {
 	--font-sans: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
 	/* The wordmark keeps the logo's expanded Archivo. */
-	--font-brand: "Archivo", ui-sans-serif, system-ui, sans-serif;
+	--font-brand: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
 	--animate-float: float 7s ease-in-out infinite;
 	--animate-float-slow: float 9s ease-in-out infinite;
 
@@ -211,6 +212,20 @@
 .pipeline-panel,
 .service-panel {
 	animation: tile-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+/* The process steps hang on one blade line, seen in the gaps between cards. */
+@media (min-width: 64rem) {
+	.process-track::before {
+		content: "";
+		position: absolute;
+		inset-inline: 2rem;
+		top: 2.85rem;
+		height: 2px;
+		border-radius: 2px;
+		background: linear-gradient(90deg, var(--or-cyan), var(--or-green));
+		opacity: 0.6;
+	}
 }
 
 /* Endless logo row. */

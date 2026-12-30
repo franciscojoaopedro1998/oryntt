@@ -23,6 +23,7 @@ import {
 	productJsonLd,
 	productPath,
 } from "#/lib/seo";
+import { webShot } from "#/lib/shots";
 import { m } from "#/paraglide/messages";
 import { getLocale } from "#/paraglide/runtime";
 
@@ -175,7 +176,9 @@ function ProductPage() {
 											</span>
 										</div>
 										<img
-											src={product.web}
+											{...webShot(product.web)}
+											sizes="(min-width: 1152px) 1100px, 100vw"
+											fetchPriority="high"
 											alt={`${product.name}: ${product.tag}`}
 											width={1280}
 											height={800}

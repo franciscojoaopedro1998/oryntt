@@ -61,7 +61,7 @@ const base: ProductBase[] = [
 	{
 		slug: "yennda",
 		name: "Yennda",
-		href: "https://yennda.ao",
+		href: "https://www.yennda.ao",
 		domain: "yennda.ao",
 		status: "live",
 		web: null,

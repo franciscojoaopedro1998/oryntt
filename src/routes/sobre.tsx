@@ -6,6 +6,7 @@ import { AboutStory } from "#/components/sections/AboutSection";
 import { CtaBand } from "#/components/sections/CtaBand";
 import { ManifestoSection } from "#/components/sections/ManifestoSection";
 import { PrinciplesSection } from "#/components/sections/PrinciplesSection";
+import { TeamSection } from "#/components/sections/TeamSection";
 import {
 	absoluteUrl,
 	breadcrumbJsonLd,
@@ -57,6 +58,7 @@ function AboutPage() {
 					lead={m.about_lead()}
 				/>
 				<AboutStory />
+				<TeamSection />
 				<PrinciplesSection />
 				<ManifestoSection />
 				<CtaBand />

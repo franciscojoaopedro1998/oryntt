@@ -1,6 +1,7 @@
 import { useRef } from "react";
 import { productScreens } from "#/data/products";
 import { gsap, MOTION, ScrollTrigger, useGSAP } from "#/lib/motion";
+import { mobileShot, webShot } from "#/lib/shots";
 import { m } from "#/paraglide/messages";
 
 const WEB = productScreens.filter((p) => p.web);
@@ -68,7 +69,8 @@ export function MarqueeSection() {
 						<img
 							// biome-ignore lint/suspicious/noArrayIndexKey: the list is doubled for the endless loop
 							key={i}
-							src={p.web ?? ""}
+							{...webShot(p.web ?? "")}
+							sizes="420px"
 							alt={i < WEB.length ? p.name : ""}
 							aria-hidden={i >= WEB.length}
 							loading="lazy"
@@ -85,7 +87,8 @@ export function MarqueeSection() {
 						<img
 							// biome-ignore lint/suspicious/noArrayIndexKey: the list is doubled for the endless loop
 							key={i}
-							src={p.mobile ?? ""}
+							{...mobileShot(p.mobile ?? "")}
+							sizes="160px"
 							alt={i < MOBILE.length ? p.name : ""}
 							aria-hidden={i >= MOBILE.length}
 							loading="lazy"

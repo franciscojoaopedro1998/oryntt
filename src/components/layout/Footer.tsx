@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { BrandMark } from "#/components/brand/BrandMark";
+import { BackToTop } from "#/components/ui/BackToTop";
 import { getServices } from "#/data/services";
 import {
 	phoneDisplay,
@@ -147,9 +148,6 @@ export function Footer() {
 						aria-hidden
 						className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3"
 					>
-						<span className="text-sm font-medium uppercase tracking-[0.6em] text-accent-soft">
-							Technologies
-						</span>
 						<span className="bg-blade h-[3px] w-14 rounded-full" />
 						<span className="text-sm tracking-wide text-muted">
 							{site.tagline}
@@ -157,11 +155,19 @@ export function Footer() {
 					</div>
 				</div>
 
-				<div className="flex flex-wrap justify-between gap-3 border-t border-line pt-6 text-sm text-muted">
-					<span>
-						© {year} {site.fullName}. {m.footer_rights()}
-					</span>
-					<span>{m.hero_note()}</span>
+				<div className="flex flex-col-reverse gap-6 border-t border-line pt-6 text-sm text-muted md:flex-row md:items-center md:justify-between">
+					<div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+						<span>
+							© {year} {site.fullName}. {m.footer_rights()}
+						</span>
+						<Link to="/privacidade" className={linkCls}>
+							{m.footer_privacy_link()}
+						</Link>
+					</div>
+					<div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+						<span>{m.hero_note()}</span>
+						<BackToTop />
+					</div>
 				</div>
 			</div>
 		</footer>

@@ -11,7 +11,11 @@ export function ManifestoSection() {
 		() => {
 			const mm = gsap.matchMedia();
 			mm.add(MOTION, () => {
-				const text = split(".manifesto-text", { type: "words" });
+				const text = split(".manifesto-text", {
+					type: "words",
+					// Word spans read fine as they are; an aria-label is not allowed on <p>.
+					aria: "none",
+				});
 				gsap.fromTo(
 					text.words,
 					{ opacity: 0.14 },

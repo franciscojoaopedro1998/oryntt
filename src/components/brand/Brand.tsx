@@ -9,10 +9,12 @@ export function Brand({ className }: { className?: string }) {
 		<Link
 			to="/"
 			className={cn("inline-flex items-center gap-px text-ink", className)}
-			aria-label={m.nav_aria_brand()}
 		>
 			<BrandMark className="size-[19px]" />
-			<span className="font-wordmark text-[19px] leading-none">RYNTT</span>
+			<span aria-hidden className="font-wordmark text-[19px] leading-none">
+				RYNTT
+			</span>
+			<span className="sr-only">{m.nav_aria_brand()}</span>
 		</Link>
 	);
 }

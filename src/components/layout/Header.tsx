@@ -89,7 +89,9 @@ export function Header() {
 							icon={<ArrowUpRight aria-hidden />}
 							className="bg-cyan text-on-accent"
 						>
-							<Link to="/contacto">{m.nav_cta()}</Link>
+							<Link to="/contacto" data-umami-event="header-cta">
+								{m.nav_cta()}
+							</Link>
 						</GlassButton>
 					</span>
 					<button
