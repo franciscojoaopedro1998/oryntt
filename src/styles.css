@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "@fontsource-variable/manrope";
+@import "@fontsource-variable/archivo/wdth.css";
 
 /* `dark:` follows the theme chosen on the site (data-theme), not only the
    system one. The liquid glass reads it too. */
@@ -67,7 +68,7 @@
 @theme {
 	--font-sans: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
 	/* The wordmark keeps the logo's expanded Archivo. */
-	--font-brand: "Archivo", ui-sans-serif, system-ui, sans-serif;
+	--font-brand: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
 	--animate-float: float 7s ease-in-out infinite;
 	--animate-float-slow: float 9s ease-in-out infinite;
 

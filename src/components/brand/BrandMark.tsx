@@ -3,6 +3,8 @@ import { cn } from "#/lib/utils";
 
 interface BrandMarkProps {
 	className?: string;
+	/** One colour: the blade follows the text colour too, like the ring. */
+	mono?: boolean;
 }
 
 /** The blade that cuts through the O, from its wide tail to its tip. */
@@ -12,7 +14,7 @@ const BLADE = "M4 74 C30 50 55 32 84 20 C62 36 40 58 16 88 Z";
  * The ORYNTT "O": a ring cut by the cyan-to-green blade from the logo.
  * The ring follows the text colour; the blade keeps the brand gradient.
  */
-export function BrandMark({ className }: BrandMarkProps) {
+export function BrandMark({ className, mono = false }: BrandMarkProps) {
 	const id = useId();
 	const gradient = `${id}-blade`;
 	const mask = `${id}-cut`;
@@ -49,7 +51,11 @@ export function BrandMark({ className }: BrandMarkProps) {
 					pathLength="100"
 				/>
 			</g>
-			<path className="brand-mark-blade" d={BLADE} fill={`url(#${gradient})`} />
+			<path
+				className="brand-mark-blade"
+				d={BLADE}
+				fill={mono ? "currentColor" : `url(#${gradient})`}
+			/>
 		</svg>
 	);
 }

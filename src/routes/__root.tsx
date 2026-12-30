@@ -52,16 +52,6 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
 			{ name: "twitter:image", content: ogImage.url },
 		],
 		links: [
-			{ rel: "preconnect", href: "https://fonts.googleapis.com" },
-			{
-				rel: "preconnect",
-				href: "https://fonts.gstatic.com",
-				crossOrigin: "anonymous",
-			},
-			{
-				rel: "stylesheet",
-				href: "https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap",
-			},
 			{ rel: "stylesheet", href: appCss },
 			{ rel: "icon", type: "image/png", href: "/favicon.png" },
 			{ rel: "apple-touch-icon", href: "/apple-touch-icon.png" },

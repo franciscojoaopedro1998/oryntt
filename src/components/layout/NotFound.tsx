@@ -17,7 +17,10 @@ export function NotFound() {
 						aria-hidden
 						className="bg-grid pointer-events-none absolute inset-0 -z-10"
 					/>
-					<BrandMark className="pointer-events-none absolute -z-10 size-[min(80vw,560px)] text-line opacity-70" />
+					<BrandMark
+						mono
+						className="pointer-events-none absolute -z-10 size-[min(80vw,560px)] text-line opacity-70"
+					/>
 					<div className="max-w-xl space-y-6 text-center">
 						<Eyebrow className="justify-center">
 							{m.not_found_eyebrow()}

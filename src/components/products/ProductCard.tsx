@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import type { CSSProperties } from "react";
 import type { Product, ProductStatus } from "#/data/products";
+import { mobileShot, webShot } from "#/lib/shots";
 import { cn } from "#/lib/utils";
 import { m } from "#/paraglide/messages";
 
@@ -105,7 +106,8 @@ export function ProductVisual({
 							<span className="size-1.5 rounded-full bg-white/25" />
 						</div>
 						<img
-							src={product.web}
+							{...webShot(product.web)}
+							sizes="(min-width: 1024px) 520px, (min-width: 768px) 50vw, 100vw"
 							alt=""
 							width={1280}
 							height={800}
@@ -156,7 +158,8 @@ export function Phone({
 			)}
 		>
 			<img
-				src={src}
+				{...mobileShot(src)}
+				sizes="200px"
 				alt={alt}
 				width={420}
 				height={840}
