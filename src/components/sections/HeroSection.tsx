@@ -6,6 +6,7 @@ import { GlassCard } from "#/components/liquid-glass/glass-card";
 import { productScreens } from "#/data/products";
 import { site } from "#/data/site";
 import { gsap, MOTION, split, useGSAP } from "#/lib/motion";
+import { mobileShot, webShot } from "#/lib/shots";
 import { m } from "#/paraglide/messages";
 
 /** Products with a desktop screen, shown in turn in the hero window. */
@@ -42,20 +43,29 @@ export function HeroSection() {
 		() => {
 			const mm = gsap.matchMedia();
 			mm.add(MOTION, () => {
-				const title = split(".hero-title", {
-					type: "lines,words",
-					mask: "lines",
-				});
+				// Words only: line wrappers would re-flow the title after hydration
+				// and shift everything below it.
+				const title = split(".hero-title", { type: "words" });
 				const tl = gsap.timeline({ delay: 0.15 });
-				tl.from(title.words, { yPercent: 110, duration: 1.2, stagger: 0.07 })
+				tl.from(title.words, {
+					yPercent: 40,
+					opacity: 0,
+					duration: 1,
+					stagger: 0.06,
+				})
 					.from(
 						".hero-sub, .hero-cta, .hero-note",
 						{ y: 24, opacity: 0, stagger: 0.08 },
 						"<0.5",
 					)
+					// The window rises in on wide screens only. On phones it is the
+					// largest paint, so it stays where the server put it. No fade
+					// either way: the screenshot should count from the first frame.
 					.from(
 						".hero-window",
-						{ y: 160, rotateX: 38, opacity: 0, duration: 1.6 },
+						window.matchMedia("(min-width: 640px)").matches
+							? { y: 120, rotateX: 38, duration: 1.6 }
+							: { duration: 0 },
 						"<0.1",
 					)
 					.from(
@@ -133,8 +143,8 @@ export function HeroSection() {
 			{/* Light and grid behind the title. */}
 			<div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
 				<div className="bg-grid absolute inset-0" />
-				<div className="absolute left-1/2 top-[-12%] h-[620px] w-[920px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,var(--or-glow),transparent)]" />
-				<div className="absolute right-[8%] top-[28%] h-[380px] w-[480px] rounded-full bg-[radial-gradient(closest-side,var(--or-glow-2),transparent)]" />
+				<div className="absolute left-1/2 top-[-90px] h-[620px] w-[920px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,var(--or-glow),transparent)]" />
+				<div className="absolute right-[8%] top-[260px] h-[380px] w-[480px] rounded-full bg-[radial-gradient(closest-side,var(--or-glow-2),transparent)]" />
 			</div>
 
 			<div className="mx-auto max-w-4xl space-y-7 text-center">
@@ -187,7 +197,9 @@ export function HeroSection() {
 							{WINDOW.map((p, i) => (
 								<img
 									key={p.slug}
-									src={p.web ?? ""}
+									{...webShot(p.web ?? "")}
+									sizes="(min-width: 1152px) 860px, (min-width: 640px) 78vw, 100vw"
+									fetchPriority={i === 0 ? "high" : "low"}
 									alt={i === shot ? `${p.name}: ${p.domain}` : ""}
 									aria-hidden={i !== shot}
 									data-on={i === shot}
@@ -227,7 +239,8 @@ export function HeroSection() {
 						<div data-depth={a.d} className="hero-art-inner">
 							<div className="rounded-[26px] bg-[#0b141c] p-1.5 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.6)] ring-1 ring-white/10">
 								<img
-									src={a.src}
+									{...mobileShot(a.src)}
+									sizes="200px"
 									alt=""
 									width={420}
 									height={840}
