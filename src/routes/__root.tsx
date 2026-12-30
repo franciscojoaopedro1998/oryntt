@@ -53,7 +53,15 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
 		],
 		links: [
 			{ rel: "stylesheet", href: appCss },
-			{ rel: "icon", type: "image/png", href: "/favicon.png" },
+			// The SVG mark switches its ring colour with the browser theme; the PNG
+			// (mark on night blue) covers browsers without SVG favicons.
+			{ rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
+			{
+				rel: "icon",
+				type: "image/png",
+				sizes: "512x512",
+				href: "/favicon.png",
+			},
 			{ rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
 			{ rel: "manifest", href: "/site.webmanifest" },
 		],
