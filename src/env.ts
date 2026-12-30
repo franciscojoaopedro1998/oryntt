@@ -18,6 +18,9 @@ export const env = createEnv({
 		VITE_UMAMI_WEBSITE_ID: z.string().uuid().optional(),
 		/** Umami script, for a self-hosted instance. Defaults to Umami Cloud. */
 		VITE_UMAMI_SCRIPT_URL: z.string().url().optional(),
+		/** Google Search Console "HTML tag" token (only the content value). Not
+		 * needed when the domain is verified through a DNS TXT record. */
+		VITE_GOOGLE_SITE_VERIFICATION: z.string().min(1).optional(),
 	},
 
 	/**

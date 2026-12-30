@@ -114,13 +114,21 @@ export function organizationJsonLd() {
 			foundingLocation: { "@type": "Country", name: "Angola" },
 			address: { "@type": "PostalAddress", addressCountry: "AO" },
 			areaServed: "AO",
-			contactPoint: {
-				"@type": "ContactPoint",
-				contactType: "customer support",
-				email: site.email,
-				telephone: `+${whatsappNumber}`,
-				availableLanguage: ["Portuguese", "English"],
-			},
+			contactPoint: [
+				{
+					"@type": "ContactPoint",
+					contactType: "sales",
+					email: site.email,
+					telephone: `+${whatsappNumber}`,
+					availableLanguage: ["Portuguese", "English"],
+				},
+				{
+					"@type": "ContactPoint",
+					contactType: "customer support",
+					email: site.supportEmail,
+					availableLanguage: ["Portuguese", "English"],
+				},
+			],
 		},
 		{
 			"@type": "WebSite",

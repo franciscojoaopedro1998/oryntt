@@ -50,6 +50,14 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
 			},
 			{ name: "twitter:card", content: "summary_large_image" },
 			{ name: "twitter:image", content: ogImage.url },
+			...(env.VITE_GOOGLE_SITE_VERIFICATION
+				? [
+						{
+							name: "google-site-verification",
+							content: env.VITE_GOOGLE_SITE_VERIFICATION,
+						},
+					]
+				: []),
 		],
 		links: [
 			{ rel: "stylesheet", href: appCss },

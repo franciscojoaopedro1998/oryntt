@@ -21,10 +21,13 @@ export const site = {
 	name: "ORYNTT",
 	/** Production origin, no trailing slash. Canonical URLs, the sitemap and
 	 * social cards are built from it. */
-	url: "https://oryntt.ao",
+	url: "https://www.oryntt.xyz",
 	fullName: "ORYNTT",
 	tagline: "Ideas into Impact.",
-	email: "oryntt@yennda.ao",
+	/** Sales, partnerships and new projects. */
+	email: "comercial@oryntt.xyz",
+	/** Support for existing clients and privacy requests. */
+	supportEmail: "suporte@oryntt.xyz",
 	location: "Angola",
 	linkedin: "https://www.linkedin.com/company/oryntt",
 	instagram: "https://www.instagram.com/orynt_t",

@@ -113,6 +113,11 @@ export function Footer() {
 							</a>
 						</li>
 						<li>
+							<a href={`mailto:${site.supportEmail}`} className={linkCls}>
+								{site.supportEmail}
+							</a>
+						</li>
+						<li>
 							<a href={phoneHref} className={linkCls}>
 								{phoneDisplay}
 							</a>

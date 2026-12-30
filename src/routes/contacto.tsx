@@ -33,14 +33,23 @@ export const Route = createFileRoute("/contacto")({
 						name: site.fullName,
 						email: site.email,
 						telephone: `+${whatsappNumber}`,
-						contactPoint: {
-							"@type": "ContactPoint",
-							contactType: "customer support",
-							email: site.email,
-							telephone: `+${whatsappNumber}`,
-							areaServed: "AO",
-							availableLanguage: ["Portuguese", "English"],
-						},
+						contactPoint: [
+							{
+								"@type": "ContactPoint",
+								contactType: "sales",
+								email: site.email,
+								telephone: `+${whatsappNumber}`,
+								areaServed: "AO",
+								availableLanguage: ["Portuguese", "English"],
+							},
+							{
+								"@type": "ContactPoint",
+								contactType: "customer support",
+								email: site.supportEmail,
+								areaServed: "AO",
+								availableLanguage: ["Portuguese", "English"],
+							},
+						],
 					},
 				},
 				breadcrumbJsonLd([

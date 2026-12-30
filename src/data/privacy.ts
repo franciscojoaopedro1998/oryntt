@@ -35,7 +35,7 @@ export const privacyContent: Record<Locale, PrivacyContent> = {
 				id: "responsavel",
 				title: "Quem é responsável pelos dados",
 				body: [
-					"A ORYNTT, com actividade em Angola, é a responsável pelo tratamento dos dados pessoais recolhidos através deste site. Para qualquer questão sobre privacidade, escreva para oryntt@yennda.ao.",
+					"A ORYNTT, com actividade em Angola, é a responsável pelo tratamento dos dados pessoais recolhidos através deste site. Para qualquer questão sobre privacidade, escreva para suporte@oryntt.xyz.",
 					"Esta política segue a Lei n.º 22/11, de 17 de Junho, Lei da Protecção de Dados Pessoais da República de Angola.",
 				],
 			},
@@ -91,7 +91,7 @@ export const privacyContent: Record<Locale, PrivacyContent> = {
 						"pedir que os apaguemos, quando não houver obrigação legal de os guardar;",
 						"opor-se ao tratamento ou retirar o consentimento que deu.",
 					],
-					"Para exercer estes direitos, escreva para oryntt@yennda.ao. Respondemos no prazo máximo de 30 dias. Se entender que os seus direitos não foram respeitados, pode apresentar queixa à Agência de Protecção de Dados (APD).",
+					"Para exercer estes direitos, escreva para suporte@oryntt.xyz. Respondemos no prazo máximo de 30 dias. Se entender que os seus direitos não foram respeitados, pode apresentar queixa à Agência de Protecção de Dados (APD).",
 				],
 			},
 			{
@@ -123,7 +123,7 @@ export const privacyContent: Record<Locale, PrivacyContent> = {
 				id: "responsavel",
 				title: "Who is responsible for the data",
 				body: [
-					"ORYNTT, operating in Angola, is the controller of the personal data collected through this site. For any privacy question, write to oryntt@yennda.ao.",
+					"ORYNTT, operating in Angola, is the controller of the personal data collected through this site. For any privacy question, write to suporte@oryntt.xyz.",
 					"This policy follows Law 22/11 of 17 June, the Personal Data Protection Law of the Republic of Angola.",
 				],
 			},
@@ -179,7 +179,7 @@ export const privacyContent: Record<Locale, PrivacyContent> = {
 						"ask us to delete it, when there is no legal duty to keep it;",
 						"object to the processing or withdraw the consent you gave.",
 					],
-					"To exercise these rights, write to oryntt@yennda.ao. We reply within 30 days at most. If you believe your rights were not respected, you can complain to Angola's Data Protection Agency (APD).",
+					"To exercise these rights, write to suporte@oryntt.xyz. We reply within 30 days at most. If you believe your rights were not respected, you can complain to Angola's Data Protection Agency (APD).",
 				],
 			},
 			{
