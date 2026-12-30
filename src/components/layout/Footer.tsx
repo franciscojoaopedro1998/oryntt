@@ -1,8 +1,13 @@
 import { Link } from "@tanstack/react-router";
 import { BrandMark } from "#/components/brand/BrandMark";
-import { productNames } from "#/data/products";
 import { getServices } from "#/data/services";
-import { phoneDisplay, phoneHref, site, socials } from "#/data/site";
+import {
+	phoneDisplay,
+	phoneHref,
+	site,
+	socials,
+	whatsappLink,
+} from "#/data/site";
 import { m } from "#/paraglide/messages";
 import { getLocale } from "#/paraglide/runtime";
 
@@ -30,6 +35,8 @@ export function Footer() {
 		{ to: "/produtos", label: m.nav_products() },
 		{ to: "/servicos", label: m.nav_services() },
 		{ to: "/tecnologias", label: m.nav_tech() },
+	] as const;
+	const company = [
 		{ to: "/sobre", label: m.footer_about_link() },
 		{ to: "/porque-oryntt", label: m.footer_why_link() },
 		{ to: "/contacto", label: m.nav_contact() },
@@ -39,8 +46,8 @@ export function Footer() {
 	return (
 		<footer className="relative overflow-hidden border-t border-line bg-surface/40">
 			<div className="mx-auto max-w-6xl space-y-16 px-4 pb-10 pt-20 md:px-8">
-				<div className="grid grid-cols-2 gap-x-6 gap-y-12 md:grid-cols-3 lg:grid-cols-[1.3fr_1fr_1fr_1.2fr_1.2fr]">
-					<div className="col-span-2 space-y-5 md:col-span-3 lg:col-span-1">
+				<div className="grid grid-cols-2 gap-x-6 gap-y-12 md:grid-cols-4 lg:grid-cols-[1.4fr_0.9fr_1fr_1.1fr_1.3fr]">
+					<div className="col-span-2 space-y-5 md:col-span-4 lg:col-span-1">
 						<p className="inline-flex items-center gap-px">
 							<BrandMark className="size-6" />
 							<span className="font-wordmark text-2xl leading-none">RYNTT</span>
@@ -74,15 +81,11 @@ export function Footer() {
 						))}
 					</FooterCol>
 
-					<FooterCol title={m.footer_label_products()}>
-						{productNames.map((p) => (
-							<li key={p.slug}>
-								<Link
-									to="/produtos/$slug"
-									params={{ slug: p.slug }}
-									className={linkCls}
-								>
-									{p.name}
+					<FooterCol title={m.footer_label_company()}>
+						{company.map((link) => (
+							<li key={link.to}>
+								<Link to={link.to} className={linkCls}>
+									{link.label}
 								</Link>
 							</li>
 						))}
@@ -111,6 +114,16 @@ export function Footer() {
 						<li>
 							<a href={phoneHref} className={linkCls}>
 								{phoneDisplay}
+							</a>
+						</li>
+						<li>
+							<a
+								href={whatsappLink}
+								target="_blank"
+								rel="noreferrer"
+								className={linkCls}
+							>
+								{m.contact_whatsapp_label()}
 							</a>
 						</li>
 						<li>{site.location}</li>
