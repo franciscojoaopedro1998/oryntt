@@ -61,7 +61,7 @@ const base: ProductBase[] = [
 	{
 		slug: "yennda",
 		name: "Yennda",
-		href: "https://yennda.ao",
+		href: "https://www.yennda.ao",
 		domain: "yennda.ao",
 		status: "live",
 		web: null,
@@ -404,8 +404,6 @@ export function getProduct(locale: Locale, slug: string): Product | undefined {
 }
 
 export const productSlugs = base.map((p) => p.slug);
-
-export const productNames = base.map(({ name, slug }) => ({ name, slug }));
 
 /** Screens for the marquee and the hero, without the copy. */
 export const productScreens = base;

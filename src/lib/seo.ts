@@ -16,11 +16,11 @@ export function absoluteUrl(path: string, locale: Locale = getLocale()) {
 	return `${site.url}${localizeHref(path, { locale })}`;
 }
 
-/** Shared social card, the logo on night blue. */
+/** Shared social card: the ORYNTT wordmark on night blue. */
 export const ogImage = {
-	url: `${site.url}/oryntt-logo.png`,
-	width: "1536",
-	height: "1024",
+	url: `${site.url}/og-image.png`,
+	width: "1200",
+	height: "630",
 };
 
 export const organizationId = `${site.url}/#organization`;
@@ -104,10 +104,10 @@ export function organizationJsonLd() {
 			"@type": "Organization",
 			"@id": organizationId,
 			name: site.fullName,
-			alternateName: site.name,
 			url: site.url,
 			logo: `${site.url}/icon-512.png`,
 			slogan: site.tagline,
+			sameAs: [site.linkedin, site.instagram, site.facebook],
 			description: m.meta_description(),
 			email: site.email,
 			telephone: `+${whatsappNumber}`,

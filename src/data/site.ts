@@ -1,5 +1,5 @@
 import {
-	Github,
+	Facebook,
 	Instagram,
 	Linkedin,
 	type LucideIcon,
@@ -22,10 +22,13 @@ export const site = {
 	/** Production origin, no trailing slash. Canonical URLs, the sitemap and
 	 * social cards are built from it. */
 	url: "https://oryntt.ao",
-	fullName: "ORYNTT Technologies",
+	fullName: "ORYNTT",
 	tagline: "Ideas into Impact.",
 	email: "oryntt@yennda.ao",
 	location: "Angola",
+	linkedin: "https://www.linkedin.com/company/oryntt",
+	instagram: "https://www.instagram.com/orynt_t",
+	facebook: "https://www.facebook.com/oryntt",
 } as const;
 
 /** Phone and WhatsApp, international format, digits only. */
@@ -36,9 +39,13 @@ export const phoneHref = `tel:+${whatsappNumber}`;
 export const phoneDisplay = `+${whatsappNumber.slice(0, 3)} ${whatsappNumber.slice(3, 6)} ${whatsappNumber.slice(6, 9)} ${whatsappNumber.slice(9)}`;
 
 export const socials: SocialLink[] = [
-	{ label: "LinkedIn", href: "https://www.linkedin.com/", icon: Linkedin },
-	{ label: "Instagram", href: "https://www.instagram.com/", icon: Instagram },
-	{ label: "GitHub", href: "https://github.com/", icon: Github },
+	{
+		label: "LinkedIn",
+		href: site.linkedin,
+		icon: Linkedin,
+	},
+	{ label: "Instagram", href: site.instagram, icon: Instagram },
+	{ label: "Facebook", href: site.facebook, icon: Facebook },
 	{ label: "WhatsApp", href: whatsappLink, icon: MessageCircle },
 ];
 

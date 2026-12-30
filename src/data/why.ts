@@ -30,7 +30,7 @@ export interface WhyContent {
 export const whyContent: Record<Locale, WhyContent> = {
 	pt: {
 		meta: {
-			title: "Porquê a ORYNTT — ORYNTT Technologies",
+			title: "Porquê a ORYNTT",
 			description:
 				"Porque escolher a ORYNTT para dar vida ao seu projeto digital: começamos pelo problema, construímos e acompanhamos o produto em Angola.",
 		},
@@ -91,7 +91,7 @@ export const whyContent: Record<Locale, WhyContent> = {
 	},
 	en: {
 		meta: {
-			title: "Why ORYNTT — ORYNTT Technologies",
+			title: "Why ORYNTT",
 			description:
 				"Why choose ORYNTT to bring your digital project to life: we start from the problem, then build and support the product from Angola.",
 		},
