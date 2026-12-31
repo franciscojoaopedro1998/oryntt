@@ -256,6 +256,22 @@ function ProductPage() {
 									</dd>
 								</div>
 							))}
+							{product.apps?.map((app) => (
+								<div key={app.href} className="flex justify-between gap-6 py-5">
+									<dt className="text-muted">{app.name}</dt>
+									<dd className="text-right font-semibold">
+										<a
+											href={app.href}
+											target="_blank"
+											rel="noreferrer"
+											className="inline-flex items-center gap-1 hover:text-accent-soft"
+										>
+											{app.store}
+											<ArrowUpRight size={14} aria-hidden />
+										</a>
+									</dd>
+								</div>
+							))}
 						</dl>
 					</Reveal>
 				</section>

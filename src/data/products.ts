@@ -19,6 +19,8 @@ interface ProductBase {
 	accent: string;
 	/** Where it runs. Proper names, not translated. */
 	platforms: string[];
+	/** Store listings of the product's apps, shown on the product page. */
+	apps?: { name: string; store: string; href: string }[];
 }
 
 interface ProductCopy {
@@ -68,6 +70,29 @@ const base: ProductBase[] = [
 		mobile: "/projects/yennda-mobile.jpg",
 		accent: "#ea5a1f",
 		platforms: ["Web", "PWA"],
+	},
+	{
+		slug: "widei",
+		name: "Wi Dei!",
+		href: "https://widei.oryntt.xyz",
+		domain: "widei.oryntt.xyz",
+		status: "launching",
+		web: "/projects/widei-web.jpg",
+		mobile: "/projects/widei-mobile.jpg",
+		accent: "#3b82f6",
+		platforms: ["Android", "Web"],
+		apps: [
+			{
+				name: "Wi Dei!",
+				store: "Google Play",
+				href: "https://play.google.com/store/apps/details?id=app.widei.ao",
+			},
+			{
+				name: "Wi Dei! Driver",
+				store: "Google Play",
+				href: "https://play.google.com/store/apps/details?id=widei.driver.ao",
+			},
+		],
 	},
 	{
 		slug: "tuntuka",
@@ -179,6 +204,22 @@ const copy: Record<Locale, Record<string, ProductCopy>> = {
 				"Alojamento, passeios, restaurantes e transporte",
 				"Pensado para o telemóvel",
 				"Notificações de novidades e mensagens",
+			],
+		},
+		widei: {
+			category: "Mobilidade",
+			description:
+				"Uma app de táxi em Luanda com um agente de inteligência artificial: dizes para onde queres ir, por voz ou por texto, e ele mostra o preço, chama um motorista verificado e acompanha-te até ao destino.",
+			tag: "Não chamas um táxi. Conversas.",
+			story:
+				"Pedir um táxi em Luanda ainda passa por formulários, chamadas e muito saldo gasto entre motorista e passageiro. No Wi Dei! basta dizer «leva-me ao Kilamba»: o agente entende, mostra o preço antes e nada acontece sem o teu «sim». O preço vem sempre do sistema, com regras claras, nunca da IA. Os motoristas têm a sua própria app, o Wi Dei! Driver, com pedidos claros, ganhos à vista e um copiloto por voz.",
+			highlights: [
+				"Pedidos por voz ou por texto, com o preço antes de confirmar",
+				"Motoristas verificados com BI, carta e prova de vida",
+				"Passe Wi Dei! com QR que muda a cada minuto",
+				"Viagens agendadas, várias paragens e viagens para outra pessoa",
+				"Motorista para o dia todo, do Económico ao Executivo",
+				"App própria para motoristas, com copiloto por voz",
 			],
 		},
 		tuntuka: {
@@ -306,6 +347,22 @@ const copy: Record<Locale, Record<string, ProductCopy>> = {
 				"Stays, tours, restaurants and transport",
 				"Built for the phone",
 				"Notifications for news and messages",
+			],
+		},
+		widei: {
+			category: "Mobility",
+			description:
+				"A taxi app for Luanda with an AI agent: say where you want to go, by voice or text, and it shows the price, calls a verified driver and stays with you to the destination.",
+			tag: "Don't call a taxi. Talk to one.",
+			story:
+				"Getting a taxi in Luanda still means forms, phone calls and a lot of airtime spent between driver and passenger. With Wi Dei! you just say “take me to Kilamba”: the agent understands, shows the price up front and nothing happens without your “yes”. The price always comes from the system, with clear rules, never from the AI. Drivers have their own app, Wi Dei! Driver, with clear requests, earnings in view and a voice co-pilot.",
+			highlights: [
+				"Requests by voice or text, with the price before you confirm",
+				"Drivers verified with ID, licence and proof of life",
+				"Wi Dei! Pass with a QR code that changes every minute",
+				"Scheduled rides, multiple stops and rides for someone else",
+				"A driver for the whole day, from Economy to Executive",
+				"A dedicated driver app with a voice co-pilot",
 			],
 		},
 		tuntuka: {

@@ -19,6 +19,7 @@ import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SobreRouteImport } from './routes/sobre'
 import { Route as TecnologiasRouteImport } from './routes/tecnologias'
+import { Route as EquipaSlugRouteImport } from './routes/equipa/$slug'
 import { Route as ProdutosIndexRouteImport } from './routes/produtos/index'
 import { Route as ProdutosSlugRouteImport } from './routes/produtos/$slug'
 import { Route as ServicosIndexRouteImport } from './routes/servicos/index'
@@ -74,6 +75,11 @@ const TecnologiasRoute = TecnologiasRouteImport.update({
   path: '/tecnologias',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EquipaSlugRoute = EquipaSlugRouteImport.update({
+  id: '/equipa/$slug',
+  path: '/equipa/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProdutosIndexRoute = ProdutosIndexRouteImport.update({
   id: '/produtos/',
   path: '/produtos/',
@@ -106,6 +112,7 @@ export interface FileRoutesByFullPath {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sobre': typeof SobreRoute
   '/tecnologias': typeof TecnologiasRoute
+  '/equipa/$slug': typeof EquipaSlugRoute
   '/produtos/$slug': typeof ProdutosSlugRoute
   '/servicos/$slug': typeof ServicosSlugRoute
   '/produtos/': typeof ProdutosIndexRoute
@@ -122,6 +129,7 @@ export interface FileRoutesByTo {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sobre': typeof SobreRoute
   '/tecnologias': typeof TecnologiasRoute
+  '/equipa/$slug': typeof EquipaSlugRoute
   '/produtos/$slug': typeof ProdutosSlugRoute
   '/servicos/$slug': typeof ServicosSlugRoute
   '/produtos': typeof ProdutosIndexRoute
@@ -139,6 +147,7 @@ export interface FileRoutesById {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sobre': typeof SobreRoute
   '/tecnologias': typeof TecnologiasRoute
+  '/equipa/$slug': typeof EquipaSlugRoute
   '/produtos/$slug': typeof ProdutosSlugRoute
   '/servicos/$slug': typeof ServicosSlugRoute
   '/produtos/': typeof ProdutosIndexRoute
@@ -157,6 +166,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/sobre'
     | '/tecnologias'
+    | '/equipa/$slug'
     | '/produtos/$slug'
     | '/servicos/$slug'
     | '/produtos/'
@@ -173,6 +183,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/sobre'
     | '/tecnologias'
+    | '/equipa/$slug'
     | '/produtos/$slug'
     | '/servicos/$slug'
     | '/produtos'
@@ -189,6 +200,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/sobre'
     | '/tecnologias'
+    | '/equipa/$slug'
     | '/produtos/$slug'
     | '/servicos/$slug'
     | '/produtos/'
@@ -206,6 +218,7 @@ export interface RootRouteChildren {
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SobreRoute: typeof SobreRoute
   TecnologiasRoute: typeof TecnologiasRoute
+  EquipaSlugRoute: typeof EquipaSlugRoute
   ProdutosSlugRoute: typeof ProdutosSlugRoute
   ServicosSlugRoute: typeof ServicosSlugRoute
   ProdutosIndexRoute: typeof ProdutosIndexRoute
@@ -284,6 +297,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TecnologiasRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/equipa/$slug': {
+      id: '/equipa/$slug'
+      path: '/equipa/$slug'
+      fullPath: '/equipa/$slug'
+      preLoaderRoute: typeof EquipaSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/produtos/': {
       id: '/produtos/'
       path: '/produtos'
@@ -326,6 +346,7 @@ const rootRouteChildren: RootRouteChildren = {
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   SobreRoute: SobreRoute,
   TecnologiasRoute: TecnologiasRoute,
+  EquipaSlugRoute: EquipaSlugRoute,
   ProdutosSlugRoute: ProdutosSlugRoute,
   ServicosSlugRoute: ServicosSlugRoute,
   ProdutosIndexRoute: ProdutosIndexRoute,

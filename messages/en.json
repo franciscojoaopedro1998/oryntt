@@ -105,7 +105,7 @@
   "nav_contact": "Contact",
   "breadcrumb_aria": "Breadcrumb",
   "meta_products_title": "Products — ORYNTT",
-  "meta_products_description": "ORYNTT's digital products: Mona, Ondjango Pay, Yennda, Tuntuka, buquês.ao, ORYNTH Cloud, Oryntt Studio and PanelaXpress. Built in Angola, for real problems.",
+  "meta_products_description": "ORYNTT's digital products: Mona, Ondjango Pay, Yennda, Wi Dei!, Tuntuka, buquês.ao, ORYNTH Cloud, Oryntt Studio and PanelaXpress. Built in Angola, for real problems.",
   "meta_about_title": "About ORYNTT",
   "meta_about_description": "ORYNTT is an Angolan company that creates, builds and runs its own digital products. Learn our story, our principles and what drives us.",
   "meta_contact_title": "Contact — ORYNTT",
@@ -177,5 +177,9 @@
   "proof_clients_label": "Clients",
   "team_eyebrow": "Team",
   "team_title": "The people behind ORYNTT.",
-  "team_text": "A small team that talks to you directly, from the first sketch to launch."
+  "team_text": "A small team that talks to you directly, from the first sketch to launch.",
+  "team_profile_link": "View profile",
+  "team_profile_back": "Back to the team",
+  "team_profile_more": "More of the team",
+  "meta_team_member_title": "{name}, {role} — ORYNTT"
 }

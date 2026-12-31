@@ -1,6 +1,7 @@
 import { getProducts, type Product, productSlugs } from "#/data/products";
 import { serviceSlugs } from "#/data/services";
 import { site, whatsappNumber } from "#/data/site";
+import { teamSlugs } from "#/data/team";
 import { m } from "#/paraglide/messages";
 import {
 	getLocale,
@@ -169,7 +170,14 @@ export function productJsonLd(product: Product) {
 		applicationCategory: product.category,
 		operatingSystem: product.platforms.join(", "),
 		url,
-		...(product.href ? { sameAs: product.href } : {}),
+		...(product.href || product.apps?.length
+			? {
+					sameAs: [
+						product.href,
+						...(product.apps ?? []).map((app) => app.href),
+					].filter(Boolean),
+				}
+			: {}),
 		...(product.web
 			? {
 					image: `${site.url}${product.web}`,
@@ -203,6 +211,7 @@ export const sitemapPaths = [
 	...serviceSlugs.map((slug) => `/servicos/${slug}`),
 	"/tecnologias",
 	"/sobre",
+	...teamSlugs.map((slug) => `/equipa/${slug}`),
 	"/porque-oryntt",
 	"/contacto",
 	"/privacidade",
