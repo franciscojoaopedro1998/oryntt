@@ -95,6 +95,17 @@ const base: ProductBase[] = [
 		],
 	},
 	{
+		slug: "menuqr",
+		name: "menuqr.ao",
+		href: "https://www.menuqr.ao",
+		domain: "menuqr.ao",
+		status: "live",
+		web: "/projects/menuqr-web.jpg",
+		mobile: "/projects/menuqr-mobile.jpg",
+		accent: "#f2784b",
+		platforms: ["Web", "PWA"],
+	},
+	{
 		slug: "tuntuka",
 		name: "Tuntuka",
 		href: "https://tuntuka.vercel.app/sobre",
@@ -220,6 +231,22 @@ const copy: Record<Locale, Record<string, ProductCopy>> = {
 				"Viagens agendadas, várias paragens e viagens para outra pessoa",
 				"Motorista para o dia todo, do Económico ao Executivo",
 				"App própria para motoristas, com copiloto por voz",
+			],
+		},
+		menuqr: {
+			category: "Restauração",
+			description:
+				"Menu digital, pedidos pela mesa e cozinha ligada, para restaurantes em Angola. O cliente pede pelo QR da mesa, a cozinha recebe tudo certo e a sala fica organizada.",
+			tag: "O seu menu. O seu ritmo.",
+			story:
+				"Num sábado cheio, há mesas à espera do empregado para pedir, papéis com letra ilegível e pratos trocados. Com a menuqr.ao o cliente lê o QR da mesa e vê o menu com fotos e preços, sem instalar nada. O pedido chega direito à cozinha, num tablet ou PC, e o dono acompanha vendas, horas de pico e margens em tempo real.",
+			highlights: [
+				"Menu com fotos e preços, sem instalar nada",
+				"Pedidos pela mesa, com mesa partilhada e divisão da conta",
+				"Cozinha no tablet ou PC, com alertas e tempos por cor",
+				"App da sala para chamadas, pedidos e fecho de conta",
+				"Vendas, horas de pico e engenharia de menu em tempo real",
+				"Planos em kwanzas, sem taxas por pedido",
 			],
 		},
 		tuntuka: {
@@ -363,6 +390,22 @@ const copy: Record<Locale, Record<string, ProductCopy>> = {
 				"Scheduled rides, multiple stops and rides for someone else",
 				"A driver for the whole day, from Economy to Executive",
 				"A dedicated driver app with a voice co-pilot",
+			],
+		},
+		menuqr: {
+			category: "Restaurants",
+			description:
+				"A digital menu, table ordering and a connected kitchen for restaurants in Angola. Guests order from the table's QR code, the kitchen gets every order right and the floor stays organised.",
+			tag: "Your menu. Your pace.",
+			story:
+				"On a busy Saturday, tables wait for a waiter to order, slips are hard to read and dishes get mixed up. With menuqr.ao the guest scans the table's QR code and sees the menu with photos and prices, with nothing to install. The order goes straight to the kitchen, on a tablet or PC, and the owner follows sales, peak hours and margins in real time.",
+			highlights: [
+				"A menu with photos and prices, nothing to install",
+				"Table ordering, with a shared table and split bills",
+				"Kitchen on a tablet or PC, with alerts and colour timers",
+				"A floor app for calls, orders and closing the bill",
+				"Sales, peak hours and menu engineering in real time",
+				"Plans in kwanzas, with no per-order fees",
 			],
 		},
 		tuntuka: {
